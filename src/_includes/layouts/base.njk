@@ -9,6 +9,7 @@
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
   <link rel="canonical" href="{{ canonical }}">
+  {%- if noindex %}<meta name="robots" content="noindex">{% endif %}
   <meta name="theme-color" content="#013876">
 
   <meta property="og:type" content="website">

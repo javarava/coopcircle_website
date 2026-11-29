@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+title: Payment details received
+description: "Paystack has returned you from the payment page. CoopCircle is checking your payment now."
+eleventyExcludeFromCollections: true
+noindex: true
+permalink: /pay/return/
+---
+<section class="page-hero">
+  <div class="container-xl">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 text-center">
+        <span class="ui-success">{% icon "check-lg" %}</span>
+        <h1 class="display-page" id="pay-title">We’ve got your payment details.</h1>
+        <p class="lead" id="pay-message">We’re checking your payment now. You can close this page and go back to Coop Member.</p>
+        <p class="form-note" id="pay-reference" hidden></p>
+        <p class="form-note" id="pay-note" role="status" aria-live="polite"></p>
+        <button class="btn btn-primary btn-lg" type="button" id="pay-close" hidden>Close</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="/assets/js/payment-return.js" defer></script>

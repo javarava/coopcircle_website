@@ -205,6 +205,12 @@ One-time set-up in the Cloudflare dashboard:
    (cookie-free, so no consent banner). Cloudflare adds the beacon itself;
    only set `CF_ANALYTICS_TOKEN` instead if you'd rather add it from the
    site, not both.
+7. **Paystack callback:** the static page at `/pay/return/` is where Paystack
+   sends members after the hosted checkout. Set both the **Live Callback
+   URL** and **Test Callback URL** in the Paystack dashboard to
+   `https://coopcirclehq.com/pay/return/`, and set the app's
+   `MEMBER_PAYMENTS_CALLBACK_URL` secret to the same URL. The page tells the
+   app to check the payment; it does not say the payment succeeded.
 
 Every push to `main` deploys; every other branch gets a preview URL.
 
