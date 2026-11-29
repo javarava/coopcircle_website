@@ -14,3 +14,5 @@ You can only close a member’s account when their loans are repaid, and their m
 After that, the member only sees a message in Coop Member with your society’s contact details. Only staff can see the reason.
 
 Members can also ask to close their own account in Coop Member. Your leaders then see the request and approve it.
+
+> Closing one member’s account is not the same as closing the whole society. To close the society, see [Close your society](/help/staff/close-your-society/).

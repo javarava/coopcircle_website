@@ -10,3 +10,5 @@ app: "Coop Member"
 3. Choose a reason and confirm.
 
 Your societies pay you your money before your account closes. You can download your data first: see [Download your data](/help/members/download-your-data/).
+
+> This closes your own account. It is not the same as a society being closed by its president.
