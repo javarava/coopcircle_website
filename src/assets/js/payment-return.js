@@ -1,5 +1,5 @@
 // Paystack returns the member here with ?reference=… (or ?trxref=…).
-// Tell the Coop Member tab, show a Close button, then try to close the page.
+// Tell the CoopMember tab, show a Close button, then try to close the page.
 (() => {
   const params = new URLSearchParams(location.search);
   const reference = params.get("reference") || params.get("trxref") || "";

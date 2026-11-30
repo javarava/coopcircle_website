@@ -12,7 +12,7 @@ export default [
     members: "10 members",
     staff: "2 staff",
     branches: "1 branch",
-    highlights: ["Savings, dues and loans", "Coop Member app", "Downloading all your data"],
+    highlights: ["Savings, dues and loans", "CoopMember app", "Downloading all your data"],
   },
   {
     code: "starter",

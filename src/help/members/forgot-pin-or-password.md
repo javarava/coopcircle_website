@@ -3,8 +3,9 @@ title: "Reset your password or PIN"
 description: "Forgot your password? Reset it by email or text message. Forgot your PIN? Reset it with your password."
 category: "pin"
 order: 3
-app: "Coop Member"
+app: "CoopMember"
 ---
+
 ## Forgot your password
 
 1. On the sign-in screen, choose **Forgot password**.
@@ -14,4 +15,5 @@ app: "Coop Member"
 
 ## Forgot your PIN, or it’s locked
 
-Your PIN locks after 5 wrong tries. Choose **Forgot PIN** (or go to **Profile → Account PIN**), enter your password, and set a new PIN.
+Your PIN locks after 5 wrong tries. Choose **Forgot PIN** (or go to **Profile →
+Account PIN**), enter your password, and set a new PIN.
