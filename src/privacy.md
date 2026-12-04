@@ -77,6 +77,15 @@ In a society, the member can see their records. The society’s staff can see th
 too, depending on their role and branch. We may also share data when the law
 requires it.
 
+**Our own team** can see societies’ set-up (such as their plan and settings),
+and the online payments made through CoopCircle. They can’t see members’ money
+or records day to day. They can look at a society’s records only during an
+investigation into a payment problem or suspected fraud, or when the law
+requires it. Each investigation has a written reason, ends on its own after at
+most 7 days, and is recorded. The society is told, unless that could get in the
+way, for example when its leaders may be involved. In that case a second member
+of our team must approve it first.
+
 ## Where it’s stored
 
 Some of these companies store or use data outside Nigeria. When they do, we use

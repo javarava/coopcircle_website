@@ -30,7 +30,7 @@ export default {
     address: "", // registered address; left out of the pages while empty
     email: "hello@coopcirclehq.com",
     privacyEmail: "privacy@coopcirclehq.com",
-    legalUpdated: "25 November 2026",
+    legalUpdated: "4 December 2026",
   },
 
   // Cloudflare Turnstile (spam protection on the contact form): the public

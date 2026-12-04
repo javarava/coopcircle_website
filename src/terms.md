@@ -70,6 +70,18 @@ Your society owns its records. You can download all of your society’s data at
 any time, on every plan. Members can download their own. We use the data only to
 run CoopCircle, as our [privacy notice](/privacy/) explains.
 
+Our team can’t see members’ money or records day to day. We may look at a
+society’s records to investigate a payment problem or suspected fraud, or when
+the law requires it. Each investigation:
+
+- has a written reason and ends on its own after at most 7 days;
+- is recorded, with who opened it and why;
+- is shown in the society’s activity, and its president is told.
+
+If telling the society could get in the way, for example when its leaders may
+be involved, we don’t tell it. A second member of our team must approve that
+first.
+
 ## 9. Availability and changes
 
 We work to keep CoopCircle working and safe, but we can’t promise it will never

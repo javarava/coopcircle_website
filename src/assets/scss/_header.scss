@@ -278,6 +278,17 @@
   .main-nav .mega {
     position: static;
   }
+  // The smaller menus sit centred under their own link instead.
+  .main-nav .mega.mega-sm {
+    position: relative;
+  }
+  .main-nav .mega-sm > .mega-menu.mega-menu-sm {
+    left: 50%;
+    right: auto;
+    width: 30rem;
+    margin-left: 0;
+    transform: translateX(-50%);
+  }
   .mega-menu {
     left: 0;
     right: 0;
@@ -287,12 +298,6 @@
     border-radius: $radius-lg;
     border: 1px solid $line;
     box-shadow: $shadow-lg;
-    &.mega-menu-sm {
-      left: auto;
-      right: auto;
-      width: 30rem;
-      margin-left: 6rem;
-    }
   }
   .mega-grid {
     display: grid;
