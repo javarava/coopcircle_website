@@ -1,6 +1,7 @@
 ---
 title: "Move a member to another branch"
 description: "Move a member to another branch. Their savings, loans and history move with them."
+metaDescription: "Move a member to another branch of your cooperative society in CoopStaff. Their savings, loans, shares and history move with them."
 category: "members"
 order: 3
 app: "CoopStaff"

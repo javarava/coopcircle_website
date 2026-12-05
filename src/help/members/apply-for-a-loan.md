@@ -1,6 +1,7 @@
 ---
 title: "Apply for a loan"
 description: "See how much you can borrow and what it costs. Then apply with your guarantors and documents."
+metaDescription: "Apply for a loan in CoopMember: see how much you can borrow and what it costs, then send your application with your guarantors and documents."
 category: "loans"
 order: 1
 app: "CoopMember"

@@ -1,6 +1,7 @@
 ---
 title: "Choose or change your plan"
 description: "Compare the plans and pay every month or once a year, by card through Paystack."
+metaDescription: "Compare CoopCircle’s plans and choose one for your society. The president pays every month or once a year, by card through Paystack, in CoopStaff."
 category: "billing"
 order: 1
 app: "CoopStaff"

@@ -1,6 +1,7 @@
 ---
 title: "Hand in cash with a remittance"
 description: "Hand the cash you collected to the society with a remittance (a cash hand-in), and have a leader confirm it."
+metaDescription: "Hand the cash you collected at your branch to the society with a remittance (a cash hand-in) in CoopStaff, and have a leader confirm it."
 category: "cash"
 order: 1
 app: "CoopStaff"

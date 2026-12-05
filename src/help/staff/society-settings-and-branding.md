@@ -1,6 +1,7 @@
 ---
 title: "Your society’s settings and branding"
 description: "Change your society’s details, logo and colour, and the settings for loans, expenses and payments."
+metaDescription: "Change your cooperative society’s details, logo and colour in CoopStaff, and the settings for loans, expenses and member payments."
 category: "getting-started"
 order: 4
 app: "CoopStaff"

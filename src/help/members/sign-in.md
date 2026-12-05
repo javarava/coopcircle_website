@@ -1,6 +1,7 @@
 ---
 title: "Sign in to CoopMember"
 description: "Sign in with your email or phone number and your password."
+metaDescription: "Sign in to CoopMember with your email, or your phone number once it’s confirmed, and your password. Forgot it? Reset it by email or text."
 category: "getting-started"
 order: 2
 app: "CoopMember"

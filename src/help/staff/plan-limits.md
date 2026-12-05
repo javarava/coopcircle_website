@@ -1,6 +1,7 @@
 ---
 title: "Plan limits"
 description: "What happens when you get close to your plan’s limit for members, staff or branches."
+metaDescription: "What happens when your society gets close to its CoopCircle plan’s limits on members, staff or branches, and what stays safe if a plan ends."
 category: "billing"
 order: 2
 app: "CoopStaff"

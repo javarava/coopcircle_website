@@ -1,6 +1,7 @@
 ---
 title: "Set or change your PIN"
 description: "Set the 4-digit PIN that protects approvals, payments to members and cancelled payments, and shows hidden amounts."
+metaDescription: "Set the 4-digit PIN in CoopStaff that protects approvals, payments to members and cancelled payments, and shows hidden amounts."
 category: "security"
 order: 2
 app: "CoopStaff"

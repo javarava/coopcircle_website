@@ -1,6 +1,7 @@
 ---
 title: "See your savings, dues, loans and shares"
 description: "See all your money in the society, and what you owe, in the Accounts and Loans tabs."
+metaDescription: "See all your money in your cooperative society, and what you owe, in CoopMember’s Accounts and Loans tabs: savings, dues, loans and shares."
 category: "accounts"
 order: 1
 app: "CoopMember"

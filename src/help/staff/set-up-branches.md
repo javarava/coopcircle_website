@@ -1,6 +1,7 @@
 ---
 title: "Set up your branches"
 description: "Add the branches your members belong to, and choose which staff work at each."
+metaDescription: "Set up your cooperative society’s branches in CoopCircle: add the branches your members belong to, and choose which staff work at each."
 category: "getting-started"
 order: 3
 plan: "Several branches on Professional and up"

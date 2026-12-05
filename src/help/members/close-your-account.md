@@ -1,6 +1,7 @@
 ---
 title: "Close your account"
 description: "Ask to leave CoopCircle. Your societies first pay you your money and clear anything still open."
+metaDescription: "Ask to close your CoopCircle account in CoopMember. Each society you belong to first pays you your money and clears anything still open."
 category: "your-account"
 order: 4
 app: "CoopMember"

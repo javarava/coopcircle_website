@@ -1,6 +1,7 @@
 ---
 title: "Approve payments"
 description: "Check payments that staff recorded, and transfers that members say they sent, before they count."
+metaDescription: "Check payments your staff recorded, and bank transfers members say they sent, before they count in your society’s accounts. Approve them in CoopStaff."
 category: "payments"
 order: 1
 app: "CoopStaff"

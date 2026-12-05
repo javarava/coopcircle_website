@@ -1,6 +1,7 @@
 ---
 title: "Download your statement"
 description: "Download a statement of your savings, funds, shares and loans for any dates, as a PDF."
+metaDescription: "Download a statement of your savings, funds, shares and loans in your cooperative society, for any dates, as a PDF from CoopMember."
 category: "accounts"
 order: 3
 plan: "When your society is on Starter or above"

@@ -6,12 +6,21 @@ layout: layouts/base.njk
     highlights: [{ icon, title, text }]
     blocks: [{ eyebrow, title, text, points: [], visual, plan, link: { label, url } }]
     faqs: [{ q, a }]
-    related: [urls from nav.product / nav.audiences]
+    related: [urls from nav.product / nav.audiences / nav.societyTypes]
     ctaTitle, ctaText -#}
 {%- from "partials/visuals.njk" import visual -%}
 
 <section class="page-hero">
   <div class="container-xl">
+    {%- if crumbs.length > 1 %}
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs page-crumbs">
+        {%- for c in crumbs %}
+        <li>{% if loop.last %}<span aria-current="page">{{ c.name }}</span>{% else %}<a href="{{ c.url }}">{{ c.name }}</a>{% endif %}</li>
+        {%- endfor %}
+      </ol>
+    </nav>
+    {%- endif %}
     <div class="row align-items-center g-5">
       <div class="col-lg-6">
         <p class="eyebrow">{{ hero.eyebrow }}</p>
@@ -105,7 +114,7 @@ layout: layouts/base.njk
     <h2 class="h3 mb-4">Keep exploring</h2>
     <div class="related-grid">
       {%- for url in related %}
-        {%- for item in nav.product.concat(nav.audiences) %}{% if item.url == url %}
+        {%- for item in nav.product.concat(nav.audiences, nav.societyTypes) %}{% if item.url == url %}
         <a class="mega-item related-item" href="{{ item.url }}">
           <span class="mega-icon">{% icon item.icon %}</span>
           <span><span class="mega-title">{{ item.title }}</span><span class="mega-text">{{ item.text }}</span></span>

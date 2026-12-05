@@ -1,6 +1,7 @@
 ---
 title: "Let members pay in the app"
 description: "Turn on member payments so members can pay online or by bank transfer in CoopMember."
+metaDescription: "Turn on member payments so members can pay savings, dues, loans and shares in CoopMember, online through Paystack or by bank transfer."
 category: "member-payments"
 order: 2
 plan: "Starter and up"

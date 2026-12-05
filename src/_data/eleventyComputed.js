@@ -1,0 +1,179 @@
+// Worked out for every page from its URL and data, for the <head> in
+// layouts/base.njk: the breadcrumb trail, the share image and the
+// structured data (JSON-LD). tools/seo.test.mjs checks the result.
+
+const HELP_AUDIENCES = {
+  staff: { name: "For staff", url: "/help/staff/" },
+  members: { name: "For members", url: "/help/members/" },
+};
+
+// [{ name, url }], from the home page or the Help Center down to this page.
+// Empty where a trail would only be the page itself.
+function crumbs(data) {
+  const url = data.page?.url || "";
+  // crumbTitle: a shorter name for the trail, where the title is for search.
+  const here = { name: data.crumbTitle || data.title, url };
+  const help = { name: "Help Center", url: "/help/" };
+  const article = url.match(/^\/help\/(staff|members)\/[^/]+\/$/);
+  if (article) return [help, HELP_AUDIENCES[article[1]], here];
+  if (/^\/help\/(staff|members|words)\/$/.test(url)) return [help, here];
+  if (/^\/(product|for)\/[^/]+\/$/.test(url)) return [{ name: data.site.name, url: "/" }, here];
+  if (/^\/guides\/[^/]+\/$/.test(url)) return [{ name: "Guides", url: "/guides/" }, here];
+  return [];
+}
+
+function ogImage(url) {
+  if (url.startsWith("/guides/")) return { file: "guides", alt: "CoopCircle guides: running a cooperative society, explained." };
+  if (url.startsWith("/help/")) return { file: "help", alt: "CoopCircle Help Center: step-by-step help for staff and members." };
+  if (url.startsWith("/product/") || url.startsWith("/for/")) {
+    return { file: "product", alt: "CoopCircle: savings, dues, loans and shares in one place." };
+  }
+  if (url === "/pricing/") return { file: "pricing", alt: "CoopCircle pricing: start free, upgrade when you grow." };
+  return { file: "default", alt: "CoopCircle: every naira, every member, every branch. Accounted for." };
+}
+
+const isHelpArticle = (url) => /^\/help\/(staff|members)\/[^/]+\/$/.test(url);
+
+function schema(data) {
+  const { site, plans, page } = data;
+  const url = page?.url;
+  if (!url || data.noindex || !site) return null;
+  const abs = (u) => new URL(u, site.url).href;
+  const org = { "@id": `${site.url}/#organization` };
+  const graph = [
+    {
+      "@type": "Organization",
+      ...org,
+      name: site.name,
+      url: site.url,
+      logo: abs("/assets/img/brand/coopcircle-logo.svg"),
+      email: site.company.email,
+      description: site.description,
+      areaServed: { "@type": "Country", name: "Nigeria" },
+      address: { "@type": "PostalAddress", addressCountry: "NG" },
+    },
+  ];
+
+  if (url === "/") {
+    graph.push({
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      name: site.name,
+      url: site.url,
+      inLanguage: "en-NG",
+      publisher: org,
+    });
+  }
+
+  const trail = data.crumbs || [];
+  if (trail.length > 1) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: trail.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: c.name,
+        // The last one is this page.
+        ...(i < trail.length - 1 ? { item: abs(c.url) } : {}),
+      })),
+    });
+  }
+
+  if (isHelpArticle(url)) {
+    graph.push({
+      "@type": "TechArticle",
+      headline: data.title,
+      description: data.metaDescription || data.description,
+      url: abs(url),
+      inLanguage: "en-NG",
+      dateModified: page.date.toISOString(),
+      image: abs(`/assets/img/og/${data.ogImage.file}.png`),
+      about: { "@type": "SoftwareApplication", name: data.app || (url.startsWith("/help/staff/") ? "CoopStaff" : "CoopMember") },
+      author: org,
+      publisher: org,
+    });
+  }
+
+  if (/^\/guides\/[^/]+\/$/.test(url)) {
+    graph.push({
+      "@type": "Article",
+      headline: data.title,
+      description: data.metaDescription || data.description,
+      url: abs(url),
+      inLanguage: "en-NG",
+      dateModified: page.date.toISOString(),
+      image: abs(`/assets/img/og/${data.ogImage.file}.png`),
+      author: org,
+      publisher: org,
+    });
+  }
+
+  // The apps, with the plans' monthly prices (the Pricing page's).
+  if (url === "/" || url === "/pricing/") {
+    const priced = (plans || []).filter((p) => typeof p.monthly === "number");
+    graph.push(
+      {
+        "@type": "SoftwareApplication",
+        name: "CoopStaff",
+        url: site.apps.staff,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Android, iOS, web browser",
+        description:
+          "For a cooperative society's leaders and branch staff: members, savings, dues, loans, shares, payments, approvals and reports, across every branch.",
+        publisher: org,
+        offers: priced.map((p) => ({
+          "@type": "Offer",
+          name: `${p.name}, monthly`,
+          price: p.monthly,
+          priceCurrency: "NGN",
+          url: abs("/pricing/"),
+        })),
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: "CoopMember",
+        url: site.apps.member,
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Android, iOS, web browser",
+        description:
+          "For members of a cooperative society on CoopCircle: savings, dues, loans and shares on their phone, and paying in online.",
+        publisher: org,
+        offers: { "@type": "Offer", price: 0, priceCurrency: "NGN" },
+      },
+    );
+  }
+
+  if (url === "/help/words/" && Array.isArray(data.words)) {
+    graph.push({
+      "@type": "DefinedTermSet",
+      "@id": `${abs(url)}#words`,
+      name: "Words we use",
+      url: abs(url),
+      inLanguage: "en-NG",
+      hasDefinedTerm: data.words.map((w) => ({
+        "@type": "DefinedTerm",
+        name: w.word,
+        description: w.text,
+        url: `${abs(url)}#${slug(w.word)}`,
+      })),
+    });
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+// The same ids as Eleventy's slugify on the Words page.
+const slug = (s) =>
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[’'"]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+export default {
+  crumbs,
+  ogImage: (data) => ogImage(data.page?.url || ""),
+  schema,
+};

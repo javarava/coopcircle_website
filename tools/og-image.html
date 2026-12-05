@@ -1,15 +1,71 @@
 <!doctype html><html><head><link rel="stylesheet" href="/assets/css/main.css">
+<!-- The share images (1200 × 630). Each variant is ?v=<name>; tools/og-images.mjs
+     renders them all into src/assets/img/og/ (and the apps' into coopcircle). -->
 <style>
 body{margin:0;width:1200px;height:630px;overflow:hidden;background:#013876;color:#fff;font-family:"Inter Variable",sans-serif;position:relative}
 .bg{position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(0,101,191,.7),transparent 45%),radial-gradient(circle at 5% 100%,rgba(45,170,48,.35),transparent 40%)}
 .wrap{position:relative;padding:72px 80px;height:100%;box-sizing:border-box;display:flex;flex-direction:column}
-h1{font-family:"Outfit Variable";font-weight:700;font-size:76px;line-height:1.02;letter-spacing:-.035em;color:#fff;margin:56px 0 24px;max-width:900px}
+.eyebrow{font-size:26px;font-weight:600;letter-spacing:.02em;color:#8fd891;margin:48px 0 0}
+h1{font-family:"Outfit Variable";font-weight:700;font-size:76px;line-height:1.02;letter-spacing:-.035em;color:#fff;margin:16px 0 24px;max-width:960px}
 h1 span{color:#8fd891}
-p{font-size:28px;color:rgba(255,255,255,.82);margin:0;max-width:880px}
+p{font-size:28px;color:rgba(255,255,255,.82);margin:0;max-width:900px}
 .url{margin-top:auto;font-size:24px;font-weight:600;color:rgba(255,255,255,.9)}
-.logo{height:64px;width:auto;align-self:flex-start}
+.top{display:flex;align-items:center;gap:20px}
+.logo{height:64px;width:auto}
+.mark{height:64px;width:64px;border-radius:16px;background:#fff;padding:8px;box-sizing:border-box}
+.app{font-family:"Outfit Variable";font-weight:700;font-size:44px;letter-spacing:-.02em}
 </style></head><body><div class="bg"></div><div class="wrap">
-<img class="logo" src="/assets/img/brand/coopcircle-logo-white.svg" alt="">
-<h1>Every naira, every member, every branch. <span>Accounted for.</span></h1>
-<p>Savings, dues, loans and payments for cooperative societies.</p>
-<div class="url">coopcirclehq.com</div></div></body></html>
+<div class="top" id="top"><img class="logo" src="/assets/img/brand/coopcircle-logo-white.svg" alt=""></div>
+<p class="eyebrow" id="eyebrow" hidden></p>
+<h1 id="title">Every naira, every member, every branch. <span>Accounted for.</span></h1>
+<p id="lead">Savings, dues, loans and payments for cooperative societies.</p>
+<div class="url" id="url">coopcirclehq.com</div></div>
+<script>
+const variants = {
+  default: {},
+  product: {
+    eyebrow: "Product",
+    title: "Savings, dues, loans and shares. <span>In one place.</span>",
+    lead: "Every branch on one system, and an app where members see their own accounts.",
+    url: "coopcirclehq.com",
+  },
+  help: {
+    eyebrow: "Help Center",
+    title: "Step-by-step help for <span>staff and members.</span>",
+    lead: "Setting up your society, recording payments, loans, the member app and more.",
+    url: "coopcirclehq.com/help",
+  },
+  guides: {
+    eyebrow: "Guides",
+    title: "Running a cooperative society, <span>explained.</span>",
+    lead: "Plain-English guides for presidents, secretaries, treasurers and committees.",
+    url: "coopcirclehq.com/guides",
+  },
+  pricing: {
+    eyebrow: "Pricing",
+    title: "Start free. <span>Upgrade when you grow.</span>",
+    lead: "Plans for societies of every size, priced in naira, monthly or yearly.",
+    url: "coopcirclehq.com/pricing",
+  },
+  staff: {
+    app: "CoopStaff", mark: "coopstaff-mark.svg",
+    title: "Run your society. <span>Every branch.</span>",
+    lead: "Members, savings, dues, loans and approvals, for leaders and branch staff.",
+    url: "staff.coopcirclehq.com",
+  },
+  member: {
+    app: "CoopMember", mark: "coopmember-mark.svg",
+    title: "Your society, <span>in your pocket.</span>",
+    lead: "See your savings, shares and loans, and pay your dues from your phone.",
+    url: "member.coopcirclehq.com",
+  },
+};
+const v = variants[new URLSearchParams(location.search).get("v") || "default"];
+const $ = (id) => document.getElementById(id);
+if (v.app) $("top").innerHTML =
+  `<img class="mark" src="/assets/img/brand/${v.mark}" alt=""><span class="app">${v.app}</span>`;
+if (v.eyebrow) { $("eyebrow").textContent = v.eyebrow; $("eyebrow").hidden = false; }
+if (v.title) $("title").innerHTML = v.title;
+if (v.lead) $("lead").textContent = v.lead;
+if (v.url) $("url").textContent = v.url;
+</script></body></html>

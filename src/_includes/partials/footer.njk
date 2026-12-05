@@ -28,6 +28,7 @@
           <p class="footer-heading">Who it’s for</p>
           <ul>
             {%- for item in nav.audiences %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}
+            {%- for item in nav.societyTypes %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}
           </ul>
           <p class="footer-heading mt-4">Sign in</p>
           <ul>

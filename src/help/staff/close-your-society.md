@@ -1,6 +1,7 @@
 ---
 title: "Close your society"
 description: "The president can close the society temporarily or permanently. After it’s closed, staff and members can’t use it."
+metaDescription: "The president can close your cooperative society on CoopCircle temporarily or permanently. After it’s closed, staff and members can’t use it."
 category: "getting-started"
 order: 6
 app: "CoopStaff"

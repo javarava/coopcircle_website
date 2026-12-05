@@ -1,0 +1,55 @@
+---
+layout: layouts/base.njk
+bodyClass: page-help
+---
+{#- A guide at /guides/<file>/ (src/guides/*.md). Front matter: title,
+    description (the lead), metaDescription, related [urls], and draft: true
+    until CoopCircle's legal counsel has reviewed it (then it's noindex, out of
+    the sitemap and menus, with a banner). README → Guides. -#}
+<div class="help-bar">
+  <div class="container-xl">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href="/guides/">Guides</a></li>
+        <li><span aria-current="page">{{ title }}</span></li>
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<section class="help-article-wrap">
+  <div class="container-xl">
+    <article class="help-article guide-article">
+      {%- if draft %}
+      <p class="guide-draft" role="note">{% icon "exclamation-triangle" %} Draft for legal review. Not published, and not linked from the site.</p>
+      {%- endif %}
+      <p class="eyebrow">Guide</p>
+      <h1>{{ title }}</h1>
+      <p class="help-lead">{{ description }}</p>
+      <p class="guide-meta">Updated <time datetime="{{ page.date.toISOString().slice(0, 10) }}">{{ page.date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) }}</time></p>
+      <div class="prose">
+        {{ content | safe }}
+      </div>
+      <p class="guide-disclaimer">This guide is general information, not legal advice. The rules for your society come from the Nigerian Co-operative Societies Act, your state’s cooperative law and your registered bye-laws. When in doubt, ask your state’s Department of Cooperatives or a lawyer.</p>
+    </article>
+  </div>
+</section>
+
+{%- if related %}
+<section class="section related">
+  <div class="container-xl">
+    <h2 class="h3 mb-4">How CoopCircle helps</h2>
+    <div class="related-grid">
+      {%- for url in related %}
+        {%- for item in nav.product.concat(nav.audiences, nav.societyTypes) %}{% if item.url == url %}
+        <a class="mega-item related-item" href="{{ item.url }}">
+          <span class="mega-icon">{% icon item.icon %}</span>
+          <span><span class="mega-title">{{ item.title }}</span><span class="mega-text">{{ item.text }}</span></span>
+        </a>
+        {%- endif %}{% endfor %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+{% include "partials/cta.njk" %}

@@ -1,6 +1,7 @@
 ---
 title: "Post a notice"
 description: "Tell the society or one branch about meetings, rules and news, and see who has read it."
+metaDescription: "Post a notice to your whole society or one branch in CoopStaff, about meetings, rules and news, with photos or documents, and see who has read it."
 category: "more-features"
 order: 3
 app: "CoopStaff"

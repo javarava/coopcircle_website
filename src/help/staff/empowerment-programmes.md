@@ -1,6 +1,7 @@
 ---
 title: "Run an empowerment programme"
 description: "Create an empowerment programme, take applications from members, approve them and record the payments to members."
+metaDescription: "Run an empowerment programme in CoopStaff: create it, take applications from members, approve them and record the payments to members."
 category: "more-features"
 order: 2
 plan: "Free: 1 programme · Starter: 3 · Growth: 5 · Professional: 20"

@@ -439,3 +439,32 @@
     color: $ink-2;
   }
 }
+
+// Guides (/guides/): the draft banner, the date and the closing note.
+.guide-draft {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  background: #fff4e5;
+  border: 1px solid #f5c88a;
+  color: #7a4a00;
+  border-radius: $radius-sm;
+  padding: 0.625rem 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.guide-meta {
+  color: $ink-3;
+  font-size: 0.9375rem;
+  margin: 0.5rem 0 0;
+}
+.guide-article .prose {
+  margin-top: 2rem;
+}
+.guide-disclaimer {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid $line;
+  color: $ink-3;
+  font-size: 0.9375rem;
+}

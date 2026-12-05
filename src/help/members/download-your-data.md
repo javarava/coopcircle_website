@@ -1,6 +1,7 @@
 ---
 title: "Download your data"
 description: "Download everything your society keeps about you, at any time."
+metaDescription: "Download everything your cooperative society keeps about you in CoopCircle, at any time, from CoopMember: your details, accounts and history."
 category: "your-account"
 order: 3
 app: "CoopMember"

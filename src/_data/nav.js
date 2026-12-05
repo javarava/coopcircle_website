@@ -17,6 +17,12 @@ export default {
     { title: "Branch staff", text: "Record payments and serve members quickly.", icon: "people", url: "/for/branch-staff/" },
     { title: "Members", text: "Your savings, loans and payments on your phone.", icon: "person-badge", url: "/for/members/" },
   ],
+  // Pages for each type of society (for search: docs/11 → Meta tags and search).
+  societyTypes: [
+    { title: "Credit and thrift cooperatives", text: "Savings, salary deductions, loans and credit scores.", icon: "building", url: "/for/credit-cooperatives/" },
+    { title: "Multipurpose cooperatives", text: "Savings, loans, shares, funds and branches together.", icon: "grid", url: "/for/multipurpose-cooperatives/" },
+    { title: "Farmers’ cooperatives", text: "Branches by area, loans, programmes and farm cover.", icon: "tree", url: "/for/agricultural-cooperatives/" },
+  ],
   company: [
     { title: "About", url: "/about/" },
     { title: "Security", url: "/security/" },

@@ -1,6 +1,7 @@
 ---
 title: "Check a bank transfer a member says they sent"
 description: "When a member says they paid by bank transfer, check your bank statement, then approve it."
+metaDescription: "When a member says they paid your society by bank transfer, check it against your bank statement, then approve or reject it in CoopStaff."
 category: "payments"
 order: 3
 plan: "Member payments are on Starter and up"

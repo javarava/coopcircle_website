@@ -1,6 +1,7 @@
 ---
 title: "Join CoopMember with your invitation"
 description: "Your society sends you an invitation by text message or email. Use it to create your account and see your records."
+metaDescription: "Your cooperative society sends you an invitation by text message or email. Use it to create your CoopMember account and see your records."
 category: "getting-started"
 order: 1
 app: "CoopMember"

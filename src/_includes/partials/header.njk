@@ -54,14 +54,20 @@
                 </div>
               </div>
             </li>
-            <li class="nav-item dropdown mega mega-sm">
+            <li class="nav-item dropdown mega">
               <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
                 Who it’s for
               </button>
-              <div class="dropdown-menu mega-menu mega-menu-sm">
-                <div class="mega-list">
-                  <p class="mega-heading">Everyone in the society</p>
-                  {%- for item in nav.audiences %}{{ menuItem(item) }}{% endfor %}
+              <div class="dropdown-menu mega-menu">
+                <div class="mega-pair">
+                  <div class="mega-list">
+                    <p class="mega-heading">Everyone in the society</p>
+                    {%- for item in nav.audiences %}{{ menuItem(item) }}{% endfor %}
+                  </div>
+                  <div class="mega-list">
+                    <p class="mega-heading">By type of society</p>
+                    {%- for item in nav.societyTypes %}{{ menuItem(item) }}{% endfor %}
+                  </div>
                 </div>
               </div>
             </li>

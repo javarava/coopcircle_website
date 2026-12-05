@@ -1,6 +1,7 @@
 ---
 title: "Register a member"
 description: "Add a new member with their details, savings account and shares, and invite them to CoopMember."
+metaDescription: "Register a new member in CoopStaff with their details, savings account and shares, then invite them to see their accounts in CoopMember."
 category: "members"
 order: 1
 app: "CoopStaff"

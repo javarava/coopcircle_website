@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+title: Guides for cooperative societies
+description: "Plain-English guides to running a cooperative society in Nigeria: the rules you work under, meetings, records, money, the year-end audit and more."
+bodyClass: page-help
+permalink: /guides/
+eleventyExcludeFromCollections: true
+# Until the first guide is approved by legal counsel (README → Guides).
+noindex: true
+---
+<section class="help-hero help-hero-sm">
+  <div class="container-xl">
+    <p class="eyebrow">Guides</p>
+    <h1 class="display-page">Guides for cooperative societies</h1>
+    <p class="lead">Plain-English guides to running a cooperative society in Nigeria, for presidents, secretaries, treasurers and committee members.</p>
+  </div>
+</section>
+
+<section class="section pt-5">
+  <div class="container-xl">
+    <div class="help-doors">
+      {%- for g in collections.guides %}
+      <a class="help-door" href="{{ g.url }}">
+        <div>
+          <h2 class="h4">{{ g.data.title }}</h2>
+          <p>{{ g.data.description }}</p>
+          {%- if g.data.draft %}<p class="guide-meta">Draft for legal review</p>{% endif %}
+        </div>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

@@ -1,6 +1,7 @@
 ---
 title: "Set up savings types"
 description: "Create the kinds of savings your society offers, such as regular and target savings, with their interest and rules."
+metaDescription: "Create the kinds of savings your society offers in CoopStaff, such as regular and target savings, with their interest, goals and who opens accounts."
 category: "savings"
 order: 1
 plan: "Free: one savings type. Starter and up: unlimited"

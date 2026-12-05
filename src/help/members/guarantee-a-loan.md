@@ -1,6 +1,7 @@
 ---
 title: "Guarantee a loan"
 description: "When another member asks you to be a guarantor for their loan, read it, then agree or say no."
+metaDescription: "When another member asks you to guarantee their loan, read what you’re agreeing to in CoopMember, then agree or say no on your phone."
 category: "loans"
 order: 2
 app: "CoopMember"

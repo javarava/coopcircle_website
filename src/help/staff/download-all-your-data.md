@@ -1,6 +1,7 @@
 ---
 title: "Download all your society’s data"
 description: "Your president can download everything about your society at any time, on every plan."
+metaDescription: "Your president can download all your society’s data from CoopCircle at any time, on every plan, even Free: members, balances and records."
 category: "reports"
 order: 4
 app: "CoopStaff"

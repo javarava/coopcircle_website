@@ -1,6 +1,7 @@
 ---
 title: "Approve and pay a savings withdrawal"
 description: "Approve a member’s request to withdraw savings, then record the payment to them with your PIN."
+metaDescription: "Approve a member’s request to withdraw from their savings in CoopStaff, then record the payment to the member with your 4-digit PIN."
 category: "savings"
 order: 3
 app: "CoopStaff"

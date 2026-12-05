@@ -1,6 +1,7 @@
 ---
 title: "Record an expense"
 description: "Record money the society spent, with the receipt, and send it for approval."
+metaDescription: "Record money your cooperative society spent in CoopStaff, with the receipt, and send it for approval before it counts in your accounts."
 category: "cash"
 order: 2
 plan: "Starter and up"

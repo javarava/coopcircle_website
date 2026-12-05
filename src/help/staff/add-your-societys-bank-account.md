@@ -1,6 +1,7 @@
 ---
 title: "Add your society’s bank account"
 description: "Add the bank account members’ payments go into. We confirm it with the bank, and protect it every time it changes."
+metaDescription: "Add the bank account your members’ payments go into. CoopCircle confirms it with the bank, and protects it with approval every time it changes."
 category: "member-payments"
 order: 1
 plan: "Starter and up"

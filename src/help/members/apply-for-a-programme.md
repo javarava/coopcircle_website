@@ -1,6 +1,7 @@
 ---
 title: "Apply for an empowerment programme"
 description: "Find the programmes you can apply for, apply, and follow your application."
+metaDescription: "Find the empowerment programmes your cooperative society runs, apply for one in CoopMember, and follow your application until it’s decided."
 category: "programmes"
 order: 1
 app: "CoopMember"

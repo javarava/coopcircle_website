@@ -1,6 +1,7 @@
 ---
 title: "Set your PIN"
 description: "Set the 4-digit PIN that protects your withdrawals, loan applications and bank account, and shows your amounts."
+metaDescription: "Set the 4-digit PIN in CoopMember that protects your withdrawals, loan applications and bank account, and shows your hidden amounts."
 category: "pin"
 order: 1
 app: "CoopMember"

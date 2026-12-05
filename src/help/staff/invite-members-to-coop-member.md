@@ -1,6 +1,7 @@
 ---
 title: "Invite members to CoopMember"
 description: "Send a member an invitation by text or email so they can see their accounts on their phone."
+metaDescription: "Invite members to CoopMember by text message or email, so they can see their savings, dues, loans and shares on their phones."
 category: "members"
 order: 2
 app: "CoopStaff"

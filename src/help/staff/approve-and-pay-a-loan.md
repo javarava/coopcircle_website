@@ -1,6 +1,7 @@
 ---
 title: "Approve a loan and pay it to the member"
 description: "Check a loan application, approve or reject it, then record the payment to the member with your PIN."
+metaDescription: "Check a member’s loan application in CoopStaff, approve or reject it, then record the payment to the member with your PIN."
 category: "loans"
 order: 4
 app: "CoopStaff"

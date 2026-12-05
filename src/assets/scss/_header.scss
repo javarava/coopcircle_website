@@ -278,16 +278,11 @@
   .main-nav .mega {
     position: static;
   }
-  // The smaller menus sit centred under their own link instead.
-  .main-nav .mega.mega-sm {
-    position: relative;
-  }
-  .main-nav .mega-sm > .mega-menu.mega-menu-sm {
-    left: 50%;
-    right: auto;
-    width: 30rem;
-    margin-left: 0;
-    transform: translateX(-50%);
+  // Who it's for: the roles beside the types of society.
+  .mega-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
   }
   .mega-menu {
     left: 0;

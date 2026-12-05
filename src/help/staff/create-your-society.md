@@ -1,6 +1,7 @@
 ---
 title: "Create your society on CoopCircle"
 description: "Your president registers the society, its head office and their own membership in five short steps."
+metaDescription: "Create your cooperative society on CoopCircle: your president registers the society, its head office and their own membership in five short steps."
 category: "getting-started"
 order: 1
 app: "CoopStaff"

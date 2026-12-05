@@ -10,7 +10,7 @@ The apps live elsewhere, on their own sub-domains:
 | ---------- | ----------------------------------------------------------- |
 | CoopStaff  | https://staff.coopcirclehq.com (sign-up: `/create-society`) |
 | CoopMember | https://member.coopcirclehq.com                             |
-| Coop Admin | https://admin.coopcirclehq.com (not linked from the site)   |
+| CoopAdmin  | https://admin.coopcirclehq.com (not linked from the site)   |
 
 ## Working on it
 
@@ -50,7 +50,9 @@ src/
   _data/helpCategories.js  the Help Center's categories, in order
 functions/api/contact.js   the contact form (Cloudflare Pages Function)
 tools/contact.test.mjs     its tests
-tools/og-image.html    the social share image's source (see below)
+tools/og-image.html    the share images' source; tools/og-images.mjs renders them (see below)
+tools/seo.test.mjs     checks the built site's search and sharing tags (npm test)
+src/_data/eleventyComputed.js  each page's breadcrumbs, share image and structured data
 branding/              the original logo files
 ```
 
@@ -114,7 +116,8 @@ URL is `/help/staff/<file name>/`. Front matter:
 ```yaml
 ---
 title: "Approve payments"
-description: "One sentence shown under the title and in search."
+description: "One sentence shown under the title, and in search when it's 120–160 characters."
+metaDescription: "Optional: a 120–160 character version for search and sharing only."
 category: "payments"     # a slug from src/_data/helpCategories.js
 order: 1                 # its place in the category
 plan: "Starter and up"   # optional
@@ -127,6 +130,27 @@ Write numbered steps with the app's own button names in **bold**, as they appear
 in the apps. Check them against the app (coopcircle `docs/07` and `docs/08`)
 when screens change. Search is built by Pagefind from the articles only
 (`data-pagefind-body`).
+
+### Guides
+
+Longer articles at `/guides/<file name>/`: Markdown files in `src/guides/`,
+laid out by `layouts/guide.njk`. Front matter: `title`, `description` (the lead
+under the title), `metaDescription` (search, 120–160 characters), `related`
+(URLs from `nav.js`) and `draft`.
+
+Guides about the law are reviewed by CoopCircle's legal counsel before they go
+live. Until then, keep `draft: true`: the guide shows a "Draft for legal
+review" banner, is `noindex`, and stays out of the sitemap. `/guides/` itself
+is `noindex` until the first guide is approved. The statements to check, with
+their sources, are in `guides-legal-review.md` (outside `src/`, never
+published).
+
+To publish an approved guide:
+
+1. Remove `draft: true` from it, and `noindex: true` from `src/guides/index.njk`.
+2. Add Guides to the menus: a `guides` link in `src/_data/nav.js`, the footer
+   and, if you like, the Help Center home.
+3. `npm run build && npm test`.
 
 ### Company details and legal pages
 
@@ -148,12 +172,49 @@ the app store buttons open in a new tab automatically, with `rel="noopener"` and
 `docs/12-subscriptions.md`). The prices are still proposals; when they're final,
 change them here in the same release as the app and Paystack.
 
-### The share image
+### Search and sharing
 
-`src/assets/img/og-default.png` (1200 × 630) is a screenshot of
-`tools/og-image.html`. To change it, copy that file into `_site/`, serve
-`_site/`, and take a 1200 × 630 screenshot of it (for example with headless
-Chrome: `--headless=new --window-size=1200,630 --screenshot=…`).
+`layouts/base.njk` writes every page's `<head>`: title, description
+(`metaDescription` if there is one, else `description`), canonical link, Open
+Graph and Twitter tags, and one JSON-LD block from
+`src/_data/eleventyComputed.js`:
+
+- **Every page:** the Organization.
+- **Home:** WebSite. **Home and Pricing:** CoopStaff and CoopMember as
+  SoftwareApplication, with the monthly prices from `plans.js`.
+- **Help, Product and "For …" pages:** a BreadcrumbList matching the visible
+  breadcrumbs (`crumbs`, also drawn by `layouts/feature.njk`).
+- **Help articles:** TechArticle, `og:type` article and the date last changed.
+  **Words we use:** DefinedTermSet.
+- FAQ blocks (`partials/faq.njk`) keep their FAQPage data. Google stopped
+  showing FAQ rich results in May 2026, so don't add more for that.
+
+Pages are dated by their last commit (`src/src.11tydata.js`), for the sitemap
+and Help articles. A page with `noindex: true` gets the robots tag and stays out
+of the sitemap. `robots.txt` lets every crawler in, AI ones included.
+
+`npm test` runs `tools/seo.test.mjs` on `_site/` (`npm run build` first). It
+fails on a missing or doubled canonical link, missing share tags, not exactly
+one `<h1>`, a repeated title or description, JSON-LD that doesn't parse, a share
+image of 300 KB or more, or the sitemap and `noindex` disagreeing. It only warns
+about titles over 60 characters and descriptions outside 120–160 (Google sets no
+limits; these keep them from being cut short).
+
+### The share images
+
+`src/assets/img/og/` has one 1200 × 630 image each for the home page and the
+rest (`default`), Product and "For …" pages (`product`), the Help Center
+(`help`) and Pricing (`pricing`). CoopStaff's and CoopMember's web apps have
+their own, made from the same template. They come from `tools/og-image.html`,
+one variant per `?v=`. To change them, edit that file, then:
+
+```sh
+npm run build
+npm run og-images -- ../coopcircle   # the path to the app repo, for the apps' images
+```
+
+It uses Google Chrome (set `CHROME` to use another path), and warns if an image
+is 300 KB or more: WhatsApp may not show a preview over that.
 
 ## Hosting: Cloudflare Pages
 
@@ -209,7 +270,24 @@ One-time set-up in the Cloudflare dashboard:
    `MEMBER_PAYMENTS_CALLBACK_URL` secret to the same URL. The page tells the app
    to check the payment; it does not say the payment succeeded.
 
-Every push to `main` deploys; every other branch gets a preview URL.
+8. **`pages.dev` → the domain:** the project's own `*.pages.dev` address serves
+   the same site, and search engines could index it. Cloudflare's Bulk Redirects
+   (Rules → Redirect Rules → Bulk Redirects): a list with `<project>.pages.dev`
+   (the address on the project's Deployments page) → `https://coopcirclehq.com`,
+   301, with **Preserve query string**, **Subpath matching** and **Preserve path
+   suffix** on. Then a Bulk Redirect rule that uses the list. Preview
+   deployments (`<hash>.<project>.pages.dev`) already get
+   `X-Robots-Tag: noindex` from Cloudflare.
+9. **Search engines, once live:** in Google Search Console, add
+   `coopcirclehq.com` as a **Domain** property (it gives a TXT record: add it in
+   Cloudflare DNS) and submit `https://coopcirclehq.com/sitemap.xml`. In Bing
+   Webmaster Tools, import the site from Search Console. In Cloudflare, turn on
+   **Caching → Configuration → Crawler Hints**, which tells Bing when pages
+   change.
+
+Every push to `main` deploys; every other branch gets a preview URL. The build
+fetches the full git history first when Cloudflare's copy is shallow
+(`npm run unshallow`), so pages get their real dates.
 
 `src/static/_headers` sets the security headers (including the Content Security
 Policy) and caching. If a page needs a new outside script, add its domain to the

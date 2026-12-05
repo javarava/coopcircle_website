@@ -1,6 +1,7 @@
 ---
 title: "Notifications"
 description: "What CoopMember tells you about, and how to choose."
+metaDescription: "What CoopMember notifies you about, from payments and loans to your society’s notices, and how to choose which alerts you get on your phone."
 category: "your-account"
 order: 2
 app: "CoopMember"

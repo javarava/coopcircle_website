@@ -1,6 +1,7 @@
 ---
 title: "Close a member’s account"
 description: "Close the account of a member who is leaving the society, once their money and loans are paid or cleared."
+metaDescription: "Close the account of a member who is leaving your cooperative society, once their money has been paid to them and their loans are paid or cleared."
 category: "members"
 order: 4
 app: "CoopStaff"

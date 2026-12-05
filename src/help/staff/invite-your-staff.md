@@ -1,6 +1,7 @@
 ---
 title: "Invite your executives and branch staff"
 description: "Add your executives and branch staff to CoopStaff. Give each person a role and the branches they work in."
+metaDescription: "Add your executives and branch staff to CoopStaff. Give each person a role and the branches they work in, and they get an invitation."
 category: "getting-started"
 order: 2
 app: "CoopStaff"

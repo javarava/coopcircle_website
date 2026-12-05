@@ -1,6 +1,7 @@
 ---
 title: "Add or change your bank account"
 description: "Add the bank account your withdrawals and loans are paid into. We check with your bank that it is in your name."
+metaDescription: "Add or change the bank account your CoopMember withdrawals and loans are paid into. Your society checks with your bank that it is in your name."
 category: "your-account"
 order: 1
 app: "CoopMember"

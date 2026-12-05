@@ -1,6 +1,7 @@
 ---
 title: "Pay online"
 description: "Pay your savings, dues, loan instalments or shares with your card or bank, through Paystack."
+metaDescription: "Pay your savings, dues, loan repayments or shares online in CoopMember, with your card or bank through Paystack, straight into your society’s account."
 category: "paying"
 order: 1
 plan: "When your society takes payments in the app"

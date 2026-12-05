@@ -1,7 +1,7 @@
 ---
 layout: layouts/legal.njk
 title: Privacy notice
-description: "How CoopCircle collects, uses and protects personal data, and your rights under the Nigeria Data Protection Act 2023."
+description: "How CoopCircle collects, uses and protects personal data for societies, staff and members, and your rights under the Nigeria Data Protection Act 2023."
 ---
 
 This notice explains how {{ site.company.legalName }} (“CoopCircle”, “we”)

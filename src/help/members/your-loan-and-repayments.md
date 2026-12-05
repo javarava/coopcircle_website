@@ -1,6 +1,7 @@
 ---
 title: "Follow your loan and repayments"
 description: "See your loan’s repayment dates, what you have paid and what is left."
+metaDescription: "Follow your loan in CoopMember: its repayment schedule, what you have paid and what is left. Repay in the app if your society takes payments there."
 category: "loans"
 order: 3
 app: "CoopMember"

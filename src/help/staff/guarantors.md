@@ -1,6 +1,7 @@
 ---
 title: "How guarantors work"
 description: "How guarantors agree to a loan: members agree in CoopMember or at the branch, and others sign your paper form."
+metaDescription: "How guarantors agree to a loan in CoopCircle: members agree in CoopMember or at the branch, and guarantors who aren’t members sign your paper form."
 category: "loans"
 order: 3
 app: "CoopStaff"

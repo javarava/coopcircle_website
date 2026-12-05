@@ -1,6 +1,7 @@
 ---
 title: "Apply for a loan for a member"
 description: "Apply for a loan for a member, with guarantors and documents, in two steps."
+metaDescription: "Apply for a loan for a member in CoopStaff, with their guarantors and documents, in two steps, then send it through your society’s approval steps."
 category: "loans"
 order: 2
 app: "CoopStaff"

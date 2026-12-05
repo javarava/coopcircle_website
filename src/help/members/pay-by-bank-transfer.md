@@ -1,6 +1,7 @@
 ---
 title: "Pay by bank transfer"
 description: "Send a transfer from your banking app. Then tell your society, with the reference or a screenshot."
+metaDescription: "Pay your cooperative society by bank transfer: send it from your banking app, then tell your society in CoopMember with the reference or a screenshot."
 category: "paying"
 order: 2
 plan: "When your society takes payments in the app"

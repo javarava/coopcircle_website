@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
-title: Pricing
-description: "CoopCircle plans for cooperative societies: free for up to 10 members, then Starter, Growth, Professional and Enterprise. Pay every month, or pay for a year and get two months free."
+title: Pricing and the Free plan
+description: "CoopCircle plans for cooperative societies: free for up to 10 members, then Starter, Growth, Professional and Enterprise. Pay yearly for two months free."
 faqs:
   - q: "How do we pay?"
     a: "By card, through Paystack, every month or once a year. Your president chooses a plan in CoopStaff, under More → Subscription."
@@ -13,6 +13,8 @@ faqs:
     a: "When the time you paid for ends, your society moves to the Free plan. Your records stay. Your leaders can download all of your society’s data at any time."
   - q: "Do members pay anything?"
     a: "Members don’t pay for CoopCircle. If your society takes payments in the app, members pay a small fee when they pay online. They see the fee before they pay. Bank transfers have no fee."
+  - q: "Is CoopCircle open source, or something we download?"
+    a: "Neither. CoopCircle isn’t open source, and there’s nothing to install. We run it for you, with hosting, security and updates included. Your staff and members open it in a web browser, or use the apps on Android and iPhone."
   - q: "We’re a large society or a union. What about us?"
     a: "We set up Enterprise with you: limits that fit your society, every branch, and reports for the whole society together. Talk to us and we’ll agree it together."
 ---
@@ -104,6 +106,40 @@ faqs:
       </div>
     </div>
     <p class="fine-print text-center">Every society starts on Free. You pay for other plans by card, through Paystack. You can change plans at any time.</p>
+  </div>
+</section>
+
+{#- For "free cooperative society software" searches: what Free is, honestly. -#}
+{%- set free = plans | find("code", "free") %}
+<section class="section" id="free" aria-labelledby="free-title">
+  <div class="container-xl">
+    <div class="section-head">
+      <p class="eyebrow">The Free plan</p>
+      <h2 id="free-title">Free cooperative society software, with nothing to download.</h2>
+      <p class="lead">Try CoopCircle with your committee or a small society, for as long as you like. No card, and no software to install.</p>
+    </div>
+    <div class="highlights-grid">
+      <div class="highlight">
+        <span class="highlight-icon">{% icon "people" %}</span>
+        <h3>Free for {{ free.members }}</h3>
+        <p>With {{ free.staff }} and {{ free.branches }}. Savings, dues and loans, and the CoopMember app for your members.</p>
+      </div>
+      <div class="highlight">
+        <span class="highlight-icon">{% icon "browser-chrome" %}</span>
+        <h3>Nothing to install</h3>
+        <p>Staff and members open it in any web browser, or use the apps on Android and iPhone.</p>
+      </div>
+      <div class="highlight">
+        <span class="highlight-icon">{% icon "cloud-arrow-down" %}</span>
+        <h3>Your data stays yours</h3>
+        <p>Download all of your society’s data at any time, on every plan, Free included.</p>
+      </div>
+      <div class="highlight">
+        <span class="highlight-icon">{% icon "shield-check" %}</span>
+        <h3>We run it for you</h3>
+        <p>CoopCircle isn’t open source: hosting, security and updates are included, so there’s no server to set up.</p>
+      </div>
+    </div>
   </div>
 </section>
 

@@ -45,6 +45,9 @@ export default function (eleventyConfig) {
     n === null || n === undefined ? "" : "₦" + Number(n).toLocaleString("en-NG", { maximumFractionDigits: 0 }),
   );
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
+  // Structured data for a <script type="application/ld+json">: "<" escaped so
+  // nothing in it can close the script.
+  eleventyConfig.addFilter("jsonLd", (data) => JSON.stringify(data).replace(/</g, "\\u003c"));
   // An absolute URL for canonical links and Open Graph.
   eleventyConfig.addFilter("absolute", (url, base) => new URL(url, base).href);
 

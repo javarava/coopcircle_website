@@ -1,6 +1,7 @@
 ---
 title: "See who has paid and who is overdue"
 description: "Find out who hasn’t paid their dues, in the whole society or in one branch."
+metaDescription: "Find out which members have paid their dues and who is overdue, in the whole cooperative society or in one branch, in CoopStaff."
 category: "dues-funds"
 order: 2
 app: "CoopStaff"

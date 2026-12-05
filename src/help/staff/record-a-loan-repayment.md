@@ -1,6 +1,7 @@
 ---
 title: "Record a loan repayment"
 description: "Record a member’s loan repayment, so it shows on their repayment plan."
+metaDescription: "Record a member’s loan repayment in CoopStaff. It goes towards the next instalments, and the member sees it on their repayment plan in CoopMember."
 category: "loans"
 order: 5
 app: "CoopStaff"

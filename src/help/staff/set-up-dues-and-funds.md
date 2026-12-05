@@ -1,6 +1,7 @@
 ---
 title: "Set up dues, levies and funds"
 description: "Create the dues, levies and contribution funds your members pay into."
+metaDescription: "Create the dues, levies and contribution funds your members pay into in CoopStaff, with the amount, how often it is charged and the deadline."
 category: "dues-funds"
 order: 1
 plan: "Free: one contribution type. Starter and up: unlimited"

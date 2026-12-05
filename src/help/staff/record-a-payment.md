@@ -1,6 +1,7 @@
 ---
 title: "Record a payment"
 description: "Record a savings deposit, dues, a loan repayment or a share payment from a member."
+metaDescription: "Record a savings deposit, dues, a loan repayment or a share payment from a member in CoopStaff, with the reference or a photo of the receipt."
 category: "savings"
 order: 2
 app: "CoopStaff"

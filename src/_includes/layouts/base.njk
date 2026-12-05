@@ -1,10 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-NG">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {%- set pageTitle = (title + " · " + site.name) if title else (site.name + " · Software for cooperative societies") %}
-  {%- set pageDescription = description or site.description %}
+  {#- metaDescription: for search and sharing only, where `description` is also the page’s lead. #}
+  {%- set pageDescription = metaDescription or description or site.description %}
+  {%- set isArticle = page.url.startsWith("/help/staff/") or page.url.startsWith("/help/members/") %}
+  {%- set isArticle = (isArticle and page.url != "/help/staff/" and page.url != "/help/members/") or (page.url.startsWith("/guides/") and page.url != "/guides/") %}
   {%- set canonical = page.url | absolute(site.url) %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
@@ -12,13 +15,19 @@
   {%- if noindex %}<meta name="robots" content="noindex">{% endif %}
   <meta name="theme-color" content="#013876">
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{{ 'article' if isArticle else 'website' }}">
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:title" content="{{ pageTitle }}">
   <meta property="og:description" content="{{ pageDescription }}">
   <meta property="og:url" content="{{ canonical }}">
   <meta property="og:locale" content="{{ site.locale }}">
-  <meta property="og:image" content="{{ '/assets/img/og-default.png' | absolute(site.url) }}">
+  <meta property="og:image" content="{{ ('/assets/img/og/' + ogImage.file + '.png') | absolute(site.url) }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ ogImage.alt }}">
+  {%- if isArticle %}
+  <meta property="article:modified_time" content="{{ page.date.toISOString() }}">
+  {%- endif %}
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/assets/img/brand/coopcircle-mark.svg" type="image/svg+xml">
@@ -27,15 +36,9 @@
   <link rel="preload" href="/assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "{{ site.name }}",
-    "url": "{{ site.url }}",
-    "logo": "{{ '/assets/img/brand/coopcircle-logo.svg' | absolute(site.url) }}"
-  }
-  </script>
+  {%- if schema %}
+  <script type="application/ld+json">{{ schema | jsonLd | safe }}</script>
+  {%- endif %}
   {%- block head %}{% endblock %}
 </head>
 <body class="{{ bodyClass }}">

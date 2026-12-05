@@ -1,6 +1,7 @@
 ---
 title: "Reset your password or PIN"
 description: "Forgot your password? Reset it by email or text message. Forgot your PIN? Reset it with your password."
+metaDescription: "Forgot your CoopMember password? Reset it by email or text message. Forgot your PIN? Reset it with your password, in a few steps."
 category: "pin"
 order: 3
 app: "CoopMember"

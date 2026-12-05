@@ -1,6 +1,7 @@
 ---
 title: "Ask to withdraw from your savings"
 description: "Ask to withdraw money from your savings in the app. Your society approves it before it is paid."
+metaDescription: "Ask to withdraw money from your savings in CoopMember. Your cooperative society approves the request before the money is paid to your bank account."
 category: "accounts"
 order: 2
 app: "CoopMember"

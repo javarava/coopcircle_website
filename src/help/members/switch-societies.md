@@ -1,6 +1,7 @@
 ---
 title: "Belong to more than one society"
 description: "Use one account for every society you belong to, and switch between them."
+metaDescription: "Belong to more than one cooperative society? Use one CoopMember account for every society you belong to, and switch between them in the app."
 category: "getting-started"
 order: 3
 app: "CoopMember"

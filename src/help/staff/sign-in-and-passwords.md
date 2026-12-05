@@ -1,6 +1,7 @@
 ---
 title: "Sign in and reset your password"
 description: "Sign in with your email or phone, and reset a forgotten password."
+metaDescription: "Sign in to CoopStaff with your email, or your confirmed phone number, and your password. Forgot it? Reset it with a 6-digit code by email or text."
 category: "security"
 order: 1
 app: "CoopStaff"

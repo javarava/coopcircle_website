@@ -1,6 +1,7 @@
 ---
 title: "Print or share a member’s statement"
 description: "Make a statement of a member’s savings, funds, shares and loans, for any dates."
+metaDescription: "Make a statement of a member’s savings, funds, shares and loans for any dates in CoopStaff, then print it or share it as a PDF."
 category: "reports"
 order: 2
 plan: "Starter and up"

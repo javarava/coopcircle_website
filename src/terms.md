@@ -1,7 +1,7 @@
 ---
 layout: layouts/legal.njk
 title: Terms of service
-description: "The terms that apply when a cooperative society, its staff and its members use CoopCircle."
+description: "The terms that apply when a cooperative society, its staff and its members use CoopCircle: accounts, plans and payments, your data, and closing a society."
 ---
 
 These terms apply to the use of CoopCircle — CoopStaff, CoopMember and this

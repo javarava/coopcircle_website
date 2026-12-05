@@ -1,6 +1,7 @@
 ---
-title: "Shares and dividends"
+title: "Manage shares and dividends"
 description: "Give members shares, keep the share register, issue certificates and pay dividends."
+metaDescription: "Manage share capital in CoopStaff: give members shares paid in instalments, keep the share register, issue certificates and pay dividends."
 category: "more-features"
 order: 1
 app: "CoopStaff"

@@ -1,7 +1,7 @@
 ---
 layout: layouts/legal.njk
 title: Cookies
-description: "What this website and the CoopCircle apps store on your device, and why."
+description: "What the CoopCircle website and the CoopStaff and CoopMember apps store on your device, why we store it, and how to clear it. No advertising cookies."
 ---
 
 ## This website

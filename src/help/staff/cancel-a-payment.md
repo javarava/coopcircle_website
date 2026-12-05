@@ -1,6 +1,7 @@
 ---
 title: "Cancel a payment"
 description: "Cancel a payment that was recorded by mistake. We keep a record of it, but it no longer counts."
+metaDescription: "Cancel a payment that was recorded by mistake in CoopStaff. CoopCircle keeps a record of it and who cancelled it, but it no longer counts."
 category: "payments"
 order: 2
 app: "CoopStaff"

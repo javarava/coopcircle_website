@@ -1,6 +1,7 @@
 ---
 title: "Upload your records from Excel"
 description: "Bring your members and their balances into CoopCircle from an Excel file."
+metaDescription: "Bring your members and their balances into CoopCircle from an Excel file: download the blank file, fill it in, upload it, and have another leader confirm it."
 category: "reports"
 order: 3
 plan: "Growth and up"
