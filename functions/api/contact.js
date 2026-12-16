@@ -100,7 +100,8 @@ export function clean(v, multiline = false) {
 export function check(f) {
   if (f.name.length < 2) return "Please tell us your name.";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) return "Please enter a valid email address.";
-  if (f.phone && !/^[+0-9 ()-]{7,}$/.test(f.phone)) return "Please check your phone number.";
+  if (!f.phone) return "Please give us a phone number.";
+  if (!/^[+0-9 ()-]{7,}$/.test(f.phone)) return "Please check your phone number.";
   if (!TOPICS[f.topic]) return "Please choose what it’s about.";
   if (f.role && !ROLES[f.role]) return "Please choose your role.";
   if (f.size && !SIZES.includes(f.size)) return "Please choose your society’s size.";
@@ -113,7 +114,7 @@ export function check(f) {
 
 export function emailText(f) {
   const lines = [`From: ${f.name} <${f.email}>`];
-  if (f.phone) lines.push(`Phone: ${f.phone}`);
+  lines.push(`Phone: ${f.phone}`);
   if (f.society) lines.push(`Society: ${f.society}`);
   if (f.role) lines.push(`Role: ${ROLES[f.role]}`);
   if (f.size) lines.push(`Members: ${f.size}`);

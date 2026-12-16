@@ -38,7 +38,7 @@ const post = (body, e = env) => mod.onRequestPost({ request: new Request("https:
 /** The one SES request in the recorded calls. */
 const sent = () => calls.find((c) => c.url.includes("amazonaws.com"));
 
-const good = { name: "Ada Obi", email: "Ada@Example.com", society: "Unity CTCS", role: "president", size: "50–200", topic: "demo", message: "We have 120 members and two branches.", "cf-turnstile-response": "good" };
+const good = { name: "Ada Obi", email: "Ada@Example.com", phone: "+234 803 123 4567", society: "Unity CTCS", role: "president", size: "50–200", topic: "demo", message: "We have 120 members and two branches.", "cf-turnstile-response": "good" };
 
 let r = await post(good);
 assert.equal(r.status, 200);
@@ -55,7 +55,7 @@ assert.equal(email.body.Content.Simple.Subject.Data, "Book a demo: Ada Obi (Unit
 assert.equal(email.body.Content.Simple.Subject.Charset, "UTF-8");
 assert.equal(email.body.Content.Simple.Body.Text.Charset, "UTF-8");
 assert.match(email.body.Content.Simple.Body.Text.Data, /Role: President or chairman/);
-assert.doesNotMatch(email.body.Content.Simple.Body.Text.Data, /Phone:/);
+assert.match(email.body.Content.Simple.Body.Text.Data, /Phone: \+234 803 123 4567/);
 console.log("ok 1 - a good message is sent to SES, signed for ses in the region, with Reply-To the sender");
 
 calls.length = 0;
@@ -77,6 +77,16 @@ r = await post({ ...good, email: "nope" });
 assert.equal(r.status, 422);
 assert.equal((await r.json()).error, "Please enter a valid email address.");
 console.log("ok 4 - a bad email is refused in plain words");
+
+calls.length = 0;
+r = await post({ ...good, phone: "" });
+assert.equal(r.status, 422);
+assert.equal((await r.json()).error, "Please give us a phone number.");
+r = await post({ ...good, phone: "call me" });
+assert.equal(r.status, 422);
+assert.equal((await r.json()).error, "Please check your phone number.");
+assert.ok(!sent());
+console.log("ok 4b - a phone number is required and checked");
 
 r = await post({ ...good, topic: "hack" });
 assert.equal(r.status, 422);
