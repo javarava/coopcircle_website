@@ -51,6 +51,7 @@ function schema(data) {
       description: site.description,
       areaServed: { "@type": "Country", name: "Nigeria" },
       address: { "@type": "PostalAddress", addressCountry: "NG" },
+      sameAs: (site.social || []).map((s) => s.url),
     },
   ];
 
@@ -117,7 +118,8 @@ function schema(data) {
         name: "CoopStaff",
         url: site.apps.staff,
         applicationCategory: "BusinessApplication",
-        operatingSystem: "Android, iOS, web browser",
+        operatingSystem: site.stores.staff.appStore ? "Android, iOS, web browser" : "Android, web browser",
+        installUrl: site.stores.staff.googlePlay,
         description:
           "For a cooperative society's leaders and branch staff: members, savings, dues, loans, shares, payments, approvals and reports, across every branch.",
         publisher: org,
@@ -134,7 +136,8 @@ function schema(data) {
         name: "CoopMember",
         url: site.apps.member,
         applicationCategory: "FinanceApplication",
-        operatingSystem: "Android, iOS, web browser",
+        operatingSystem: site.stores.member.appStore ? "Android, iOS, web browser" : "Android, web browser",
+        installUrl: site.stores.member.googlePlay,
         description:
           "For members of a cooperative society on CoopCircle: savings, dues, loans and shares on their phone, and paying in online.",
         publisher: org,

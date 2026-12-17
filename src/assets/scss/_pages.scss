@@ -72,6 +72,28 @@
   margin: 0 0 1.25rem;
 }
 
+// Where to get the app, under a page's buttons.
+.app-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  margin: 1.25rem 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  > a,
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+  }
+  > span {
+    font-weight: 400;
+    color: $ink-3;
+  }
+}
+
 // At a glance
 .highlights {
   background: $white;

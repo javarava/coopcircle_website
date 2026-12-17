@@ -1,0 +1,15 @@
+{#- Where to get an app: storeLinks("member") or storeLinks("staff"). Google
+    Play links to the listing; the App Store says "coming soon" until
+    site.stores.<app>.appStore is set. -#}
+{%- macro storeLinks(app) -%}
+{%- set store = site.stores[app] -%}
+{%- set name = "CoopMember" if app == "member" else "CoopStaff" -%}
+<p class="app-links">
+  <a href="{{ store.googlePlay }}">{% icon "google-play" %} Get {{ name }} on Google Play</a>
+  {%- if store.appStore %}
+  <a href="{{ store.appStore }}">{% icon "apple" %} Get {{ name }} on the App Store</a>
+  {%- else %}
+  <span>{% icon "apple" %} App Store coming soon</span>
+  {%- endif %}
+</p>
+{%- endmacro -%}

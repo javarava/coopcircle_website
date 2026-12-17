@@ -2,13 +2,15 @@
 layout: layouts/base.njk
 ---
 {#- A product or audience page, from its front matter:
-    hero: { eyebrow, title, lead, visual, plan, secondary: { label, url } }
+    hero: { eyebrow, title, lead, visual, plan, app, secondary: { label, url } }
+      (app: "staff" or "member" adds where to get that app)
     highlights: [{ icon, title, text }]
     blocks: [{ eyebrow, title, text, points: [], visual, plan, link: { label, url } }]
     faqs: [{ q, a }]
     related: [urls from nav.product / nav.audiences / nav.societyTypes]
     ctaTitle, ctaText -#}
 {%- from "partials/visuals.njk" import visual -%}
+{%- from "partials/store-links.njk" import storeLinks with context -%}
 
 <section class="page-hero">
   <div class="container-xl">
@@ -31,6 +33,7 @@ layout: layouts/base.njk
           {%- set secondary = hero.secondary or { label: "Book a demo", url: "/contact/" } %}
           <a class="btn btn-outline-dark btn-lg" href="{{ secondary.url }}">{{ secondary.label }}</a>
         </div>
+        {%- if hero.app %}{{ storeLinks(hero.app) }}{% endif %}
         {%- if hero.plan %}<p class="plan-note">{% icon "stars" %} {{ hero.plan }}</p>{% endif %}
       </div>
       <div class="col-lg-6">

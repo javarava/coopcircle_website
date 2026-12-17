@@ -11,8 +11,9 @@ popular: true
 Your society invites you after you are registered as a member. The invitation
 comes by **text message** or **email**, with a code.
 
-1. Go to [member.coopcirclehq.com](https://member.coopcirclehq.com) (the Android
-   and iPhone apps are coming soon).
+1. Open the CoopMember app ([get it on Google Play]({{ site.stores.member.googlePlay }})
+   for Android), or go to [member.coopcirclehq.com](https://member.coopcirclehq.com)
+   in any web browser. The iPhone app is coming soon.
 2. Choose **Accept member invitation**.
 3. Enter the email or phone number the invitation was sent to, and the code.
 4. Create your account with a password, or sign in if you already have a

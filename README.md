@@ -166,6 +166,19 @@ the app store buttons open in a new tab automatically, with `rel="noopener"` and
 "(opens in a new tab)" for screen readers. It's done at build time by the
 `external-links` transform in `eleventy.config.js`, so just write normal links.
 
+### App stores and social media
+
+`src/_data/site.js → stores` has each app's Google Play and App Store links.
+`appStore` is `null` until the iPhone apps are listed: the footer then shows an
+"App Store, coming soon" badge with no link, and pages say the iPhone app is
+coming soon. When they're listed, set the links, and update the FAQ answers and
+help articles that say "coming soon". The "For members", "For branch staff" and
+"For leadership" pages show where to get their app under the hero (`hero.app:
+member` or `staff`, from `partials/store-links.njk`).
+
+`site.js → social` lists the social media pages: the footer's **Follow us**
+icons and the Organization's `sameAs` in the JSON-LD.
+
 ### Prices
 
 `src/_data/plans.js` mirrors `public.subscription_plans` in the app (coopcircle

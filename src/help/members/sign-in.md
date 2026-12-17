@@ -7,8 +7,9 @@ order: 2
 app: "CoopMember"
 ---
 
-1. Go to [member.coopcirclehq.com](https://member.coopcirclehq.com/sign-in) and
-   choose **Sign in**.
+1. Open the CoopMember app ([Google Play]({{ site.stores.member.googlePlay }})),
+   or go to [member.coopcirclehq.com](https://member.coopcirclehq.com/sign-in),
+   and choose **Sign in**.
 2. Choose **Email** or **Phone**. You can sign in with your phone after you
    confirm it in **Profile → Phone number**.
 3. Enter your password.

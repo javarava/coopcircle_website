@@ -7,8 +7,9 @@ order: 1
 app: "CoopStaff"
 ---
 
-Go to [staff.coopcirclehq.com](https://staff.coopcirclehq.com) and choose **Sign
-in**. Use your **email** or your **phone number** (once it’s confirmed on your
+Open the CoopStaff app ([Google Play]({{ site.stores.staff.googlePlay }}) for
+Android), or go to [staff.coopcirclehq.com](https://staff.coopcirclehq.com), and
+choose **Sign in**. Use your **email** or your **phone number** (once it’s confirmed on your
 account), and your password.
 
 ## Forgot your password?

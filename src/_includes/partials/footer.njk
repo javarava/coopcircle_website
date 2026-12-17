@@ -7,13 +7,31 @@
         <div class="footer-apps">
           <p class="footer-heading">Get the apps</p>
           <div class="store-row">
-            <a class="store-badge" href="{{ site.stores.member.googlePlay }}" aria-label="CoopMember on Google Play (coming soon)">
-              {% icon "google-play" %}<span><small>Coming to</small>Google Play</span>
+            {%- for app in [{ key: "member", name: "CoopMember" }, { key: "staff", name: "CoopStaff" }] %}
+            <a class="store-badge" href="{{ site.stores[app.key].googlePlay }}" aria-label="Get {{ app.name }} on Google Play">
+              {% icon "google-play" %}<span><small>{{ app.name }} on</small>Google Play</span>
             </a>
-            <a class="store-badge" href="{{ site.stores.member.appStore }}" aria-label="CoopMember on the App Store (coming soon)">
-              {% icon "apple" %}<span><small>Coming to the</small>App Store</span>
+            {%- endfor %}
+            {%- if site.stores.member.appStore %}
+            {%- for app in [{ key: "member", name: "CoopMember" }, { key: "staff", name: "CoopStaff" }] %}
+            <a class="store-badge" href="{{ site.stores[app.key].appStore }}" aria-label="Get {{ app.name }} on the App Store">
+              {% icon "apple" %}<span><small>{{ app.name }} on the</small>App Store</span>
             </a>
+            {%- endfor %}
+            {%- else %}
+            <span class="store-badge is-soon">
+              {% icon "apple" %}<span><small>Coming soon to the</small>App Store</span>
+            </span>
+            {%- endif %}
           </div>
+        </div>
+        <div class="footer-social">
+          <p class="footer-heading">Follow us</p>
+          <ul class="social-row">
+            {%- for s in site.social %}
+            <li><a href="{{ s.url }}" aria-label="CoopCircle on {{ s.name }}">{% icon s.icon %}</a></li>
+            {%- endfor %}
+          </ul>
         </div>
       </div>
 

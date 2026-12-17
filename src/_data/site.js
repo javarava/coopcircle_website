@@ -15,11 +15,20 @@ export default {
     memberSignIn: "https://member.coopcirclehq.com/sign-in",
   },
 
-  // Not listed yet: '#' until they are.
+  // The apps in the stores. appStore stays null until the iPhone apps are
+  // listed: the pages then say "coming soon" instead of linking.
   stores: {
-    staff: { googlePlay: "#", appStore: "#" },
-    member: { googlePlay: "#", appStore: "#" },
+    staff: { googlePlay: "https://play.google.com/store/apps/details?id=com.coopcircle.staff", appStore: null },
+    member: { googlePlay: "https://play.google.com/store/apps/details?id=com.coopcircle.member", appStore: null },
   },
+
+  // In the footer, and the Organization's sameAs for search engines.
+  social: [
+    { name: "Instagram", icon: "instagram", url: "https://www.instagram.com/coopcirclehq" },
+    { name: "LinkedIn", icon: "linkedin", url: "https://www.linkedin.com/company/coopcircle" },
+    { name: "Facebook", icon: "facebook", url: "https://www.facebook.com/coopcircle/" },
+    { name: "X", icon: "twitter-x", url: "https://x.com/coopcircle" },
+  ],
 
   // ⚠ Confirm before launch: the registered company and the inboxes below
   // are used on the Contact, Privacy and Terms pages.
