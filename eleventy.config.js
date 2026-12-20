@@ -68,6 +68,17 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("popular", (articles) => (articles || []).filter((a) => a.data.popular));
   eleventyConfig.addFilter("find", (list, key, value) => (list || []).find((x) => x[key] === value));
 
+  // Every deploy gets new URLs for its CSS and JS (?v=<commit>), so browsers
+  // and Cloudflare's cache never pair a new page with an old stylesheet.
+  const ASSET_VERSION = (process.env.CF_PAGES_COMMIT_SHA || Date.now().toString(36)).slice(0, 10);
+  eleventyConfig.addTransform("asset-version", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(
+      /\b(href|src)="(\/assets\/(?:css|js)\/[^"?#]+\.(?:css|js))"/g,
+      (m, attr, url) => `${attr}="${url}?v=${ASSET_VERSION}"`,
+    );
+  });
+
   // Links that leave coopcirclehq.com (the apps on their sub-domains,
   // Paystack…) and the app store buttons open in a new tab, with a note for
   // screen readers. mailto:, tel: and on-site links are left alone.

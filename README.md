@@ -160,6 +160,14 @@ used on Contact, Privacy and Terms. **Confirm them before launch**, and have the
 legal pages (`privacy.md`, `terms.md`, `cookies.md`) reviewed by a lawyer;
 they're drafts written for the Nigeria Data Protection Act 2023.
 
+### CSS and JS versions
+
+Every built page links its CSS and JS as `…/main.css?v=<commit>` (the
+`asset-version` transform in `eleventy.config.js`, using Cloudflare Pages'
+`CF_PAGES_COMMIT_SHA`). A deploy therefore never shows a new page with a
+stylesheet cached from the last one. Write plain `/assets/…` links in
+templates; the version is added at build time.
+
 ### Links to other sites
 
 Links that leave coopcirclehq.com (the apps on their sub-domains, Paystack…) and
