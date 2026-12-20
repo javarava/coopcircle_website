@@ -1,53 +1,148 @@
-// The cookie banner (partials/consent.njk): a card at the bottom of the
-// screen, full width on phones, bottom-left from tablets up.
+// The cookie banner (partials/consent.njk): a card floating at the bottom of
+// the page, centred, with a cookie that bobs gently. One row on desktops;
+// on phones and tablets the buttons go under the text.
 .consent-banner {
   position: fixed;
   z-index: 1060; // above the header and the phone menu
-  left: 1rem;
-  right: 1rem;
+  left: 0;
+  right: 0;
   bottom: 1rem;
-  max-width: 34rem;
-  padding: 1.25rem 1.25rem 1.25rem;
-  background: $white;
+  width: calc(100% - 2rem);
+  max-width: 60rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding: 1rem 1.125rem 1.125rem;
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba($green, 0.08), transparent 45%),
+    radial-gradient(120% 140% at 100% 100%, rgba($blue, 0.08), transparent 45%),
+    rgba($white, 0.96);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   color: $ink-2;
-  border: 1px solid $line;
-  border-radius: $radius;
-  box-shadow: $shadow-lg;
+  border: 1px solid rgba($line, 0.9);
+  border-radius: $radius-lg;
+  box-shadow:
+    0 24px 60px -18px rgba($navy, 0.4),
+    0 8px 20px -10px rgba($ink, 0.18);
   font-size: 0.9375rem;
+  line-height: 1.5;
+  animation: consent-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
 
   &[hidden] {
     display: none;
   }
 
+  &.is-leaving {
+    animation: consent-out 0.2s ease-in both;
+  }
+
   p {
-    margin: 0 0 1rem;
+    margin: 0;
   }
 
   a {
+    color: $blue;
     text-decoration: underline;
+    text-underline-offset: 2px;
   }
 }
 
+.consent-cookie {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  align-self: start;
+  filter: drop-shadow(0 6px 8px rgba(#b97a35, 0.3));
+  animation: consent-float 4s ease-in-out infinite;
+}
+
 .consent-title {
-  font-size: 1.125rem;
-  margin: 0 0 0.5rem;
+  font-size: 1.0625rem;
+  margin: 0 0 0.25rem;
 }
 
 .consent-actions {
+  grid-column: 1 / -1;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.625rem;
 
   .btn {
-    flex: 1 1 8rem;
+    flex: 1 1 0;
+    padding: 0.5rem 1.25rem;
+    white-space: nowrap;
   }
 }
 
 @media (min-width: 768px) {
   .consent-banner {
-    left: 1.5rem;
     bottom: 1.5rem;
-    right: auto;
+    width: calc(100% - 3rem);
+    gap: 1rem 1.25rem;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .consent-cookie {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .consent-actions {
+    justify-content: flex-end;
+
+    .btn {
+      flex: none;
+      min-width: 8.5rem;
+    }
+  }
+}
+
+@media (min-width: 992px) {
+  .consent-banner {
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+  }
+
+  .consent-cookie {
+    align-self: center;
+  }
+
+  .consent-actions {
+    grid-column: auto;
+  }
+}
+
+@keyframes consent-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) scale(0.98);
+  }
+}
+
+@keyframes consent-out {
+  to {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@keyframes consent-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consent-banner,
+  .consent-banner.is-leaving,
+  .consent-cookie {
+    animation: none;
   }
 }
 

@@ -71,10 +71,22 @@
   };
 
   const show = () => {
+    banner.classList.remove("is-leaving");
     banner.hidden = false;
   };
+  // Slides away first (see _consent.scss), unless the visitor prefers less motion.
   const hide = () => {
-    banner.hidden = true;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      banner.hidden = true;
+      return;
+    }
+    banner.classList.add("is-leaving");
+    setTimeout(() => {
+      if (banner.classList.contains("is-leaving")) {
+        banner.hidden = true;
+        banner.classList.remove("is-leaving");
+      }
+    }, 200);
   };
 
   banner.querySelector("[data-consent-allow]")?.addEventListener("click", () => {
