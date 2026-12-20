@@ -42,8 +42,9 @@ to them.
   the app version, reports when the app stops working, and a code for your
   device so we can send you notifications.
 - **Website data:** the pages people visit, and general information about their
-  browser and country, counted without cookies; and what you send us through the
-  contact form.
+  browser and country, counted without cookies; if you allow analytics cookies,
+  also a random code for your browser and how you move around the site; and what
+  you send us through the contact form.
 
 ## How we use it, and why we are allowed to
 
@@ -54,6 +55,7 @@ to them.
 | Charge societies for their plan                                                                  | Our contract                                                                                      |
 | Answer messages and requests for help                                                            | Our fair business need; and because you asked                                                     |
 | Improve the apps and fix problems, using error reports and usage numbers                         | Our fair business need                                                                            |
+| Learn which website pages help people, using Google Analytics                                    | Your consent, which you can take back with **Cookie settings**                                    |
 | Do what the law and regulators require, such as keeping financial records                        | The law requires it                                                                               |
 
 We don’t sell personal data, and we don’t use members’ records for advertising.
@@ -72,6 +74,8 @@ their agreements with us:
   service).
 - **KudiSMS**: sending text messages, such as invitations and security codes.
 - **Google Firebase**: notifications, error reports and app usage numbers.
+- **Google Analytics** (through Google Tag Manager): counting website visits
+  with cookies, only if you allow it.
 
 In a society, the member can see their records. The society’s staff can see them
 too, depending on their role and branch. We may also share data when the law

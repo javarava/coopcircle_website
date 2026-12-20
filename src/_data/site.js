@@ -39,7 +39,7 @@ export default {
     address: "", // registered address; left out of the pages while empty
     email: "hello@coopcirclehq.com",
     privacyEmail: "privacy@coopcirclehq.com",
-    legalUpdated: "4 December 2026",
+    legalUpdated: "20 December 2026",
   },
 
   // Cloudflare Turnstile (spam protection on the contact form): the public
@@ -49,4 +49,11 @@ export default {
   // Cloudflare Web Analytics (no cookies, so no banner). Empty: off.
   // Set it in Cloudflare Pages → Settings → Environment variables.
   analyticsToken: process.env.CF_ANALYTICS_TOKEN || "",
+
+  // Google Tag Manager (Google Analytics). It sets cookies, so it only loads
+  // after the visitor allows it in the cookie banner, and only on
+  // gtmHosts: not on localhost or Cloudflare preview links. Empty: off, with
+  // no banner. GTM_ID in Cloudflare Pages overrides it.
+  gtmId: process.env.GTM_ID ?? "GTM-WDJ7RRBP",
+  gtmHosts: ["coopcirclehq.com", "www.coopcirclehq.com"],
 };

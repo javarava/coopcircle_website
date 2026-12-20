@@ -1,0 +1,10 @@
+{#- The cookie banner: shown by assets/js/consent.js until the visitor chooses,
+    and again from "Cookie settings". Off when site.gtmId is empty. #}
+<section class="consent-banner" data-consent data-gtm-id="{{ site.gtmId }}" data-gtm-hosts="{{ site.gtmHosts | join(',') }}" aria-labelledby="consentTitle" hidden>
+  <h2 class="consent-title" id="consentTitle">Can we use analytics cookies?</h2>
+  <p>We’d like to use Google Analytics to count visits and see which pages help people. It sets cookies on your device. We don’t use them for advertising. <a href="/cookies/">Read about cookies</a>.</p>
+  <div class="consent-actions">
+    <button type="button" class="btn btn-primary" data-consent-allow>Allow</button>
+    <button type="button" class="btn btn-primary" data-consent-deny>Don’t allow</button>
+  </div>
+</section>

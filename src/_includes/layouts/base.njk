@@ -48,9 +48,15 @@
     {{ content | safe }}
   </main>
   {% include "partials/footer.njk" %}
+  {%- if site.gtmId %}
+  {% include "partials/consent.njk" %}
+  {%- endif %}
 
   <script src="/assets/js/bootstrap.bundle.min.js" defer></script>
   <script src="/assets/js/main.js" defer></script>
+  {%- if site.gtmId %}
+  <script src="/assets/js/consent.js" defer></script>
+  {%- endif %}
   {%- if site.analyticsToken %}
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.analyticsToken }}"}'></script>
   {%- endif %}

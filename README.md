@@ -37,6 +37,7 @@ src/
                        visuals.njk (the product illustrations, by name)
   assets/scss/         _tokens.scss (colours, type, radii) and the Bootstrap set-up in main.scss
   assets/js/main.js    header shadow, menus opening on hover on desktop
+  assets/js/consent.js the cookie banner; loads Google Tag Manager after "Allow"
   assets/img/brand/    logos (from branding/SVG); coopcircle-logo-white.svg is for dark backgrounds
   static/              copied to the root as is: _headers (Cloudflare), robots.txt
   index.njk            the home page
@@ -184,6 +185,24 @@ icons and the Organization's `sameAs` in the JSON-LD.
 `src/_data/plans.js` mirrors `public.subscription_plans` in the app (coopcircle
 `docs/12-subscriptions.md`). The prices are still proposals; when they're final,
 change them here in the same release as the app and Paystack.
+
+### Analytics and the cookie banner
+
+- **Cloudflare Web Analytics** counts visits without cookies
+  (`site.js → analyticsToken`, from `CF_ANALYTICS_TOKEN`).
+- **Google Tag Manager** (`site.js → gtmId`, `GTM-WDJ7RRBP`; `GTM_ID` in
+  Cloudflare Pages overrides it) runs Google Analytics, which sets cookies. So
+  `partials/consent.njk` shows a banner, and `assets/js/consent.js` loads Tag
+  Manager only after **Allow**, and only on the hosts in `site.js → gtmHosts`
+  (not on localhost or preview links). Consent Mode starts with everything
+  denied; "Allow" grants `analytics_storage` only, never the ad settings. The
+  choice is kept in `localStorage` (`cc-consent`) for 12 months. **Cookie
+  settings** in the footer and on the Cookies page opens the banner again.
+- The Google hosts are allowed in the Content-Security-Policy in
+  `static/_headers`. If a new tag in Tag Manager loads from another site, add
+  that site there too, or the browser blocks it.
+- If you add tags in Tag Manager that do more than analytics, update
+  `cookies.md` and `privacy.md` first.
 
 ### Search and sharing
 

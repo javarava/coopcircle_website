@@ -1,0 +1,65 @@
+// The cookie banner (partials/consent.njk): a card at the bottom of the
+// screen, full width on phones, bottom-left from tablets up.
+.consent-banner {
+  position: fixed;
+  z-index: 1060; // above the header and the phone menu
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  max-width: 34rem;
+  padding: 1.25rem 1.25rem 1.25rem;
+  background: $white;
+  color: $ink-2;
+  border: 1px solid $line;
+  border-radius: $radius;
+  box-shadow: $shadow-lg;
+  font-size: 0.9375rem;
+
+  &[hidden] {
+    display: none;
+  }
+
+  p {
+    margin: 0 0 1rem;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+.consent-title {
+  font-size: 1.125rem;
+  margin: 0 0 0.5rem;
+}
+
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+
+  .btn {
+    flex: 1 1 8rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .consent-banner {
+    left: 1.5rem;
+    bottom: 1.5rem;
+    right: auto;
+  }
+}
+
+// "Cookie settings" in the footer: a button that looks like the links next to it.
+.footer-link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: rgba($white, 0.85);
+  cursor: pointer;
+  &:hover {
+    color: $white;
+  }
+}

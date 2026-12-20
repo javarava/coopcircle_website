@@ -71,6 +71,9 @@
       <p>© {{ "" | year }} CoopCircle. Built for cooperative societies in Nigeria.</p>
       <ul>
         {%- for item in nav.legal %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}
+        {%- if site.gtmId %}
+        <li><button type="button" class="footer-link-button" data-consent-open>Cookie settings</button></li>
+        {%- endif %}
       </ul>
     </div>
   </div>
