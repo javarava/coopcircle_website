@@ -29,7 +29,7 @@ Node 20 or later.
 ```
 src/
   _data/site.js        URLs of the apps, store links ('#' until listed), analytics
-  _data/plans.js       the plans and prices (proposals — keep in step with the app)
+  _data/plans.js       the plans and prices (keep in step with the app)
   _data/nav.js         the header menus and footer columns
   _includes/layouts/   base.njk: <head>, header, footer, scripts
   _includes/layouts/   feature.njk: product, audience and security pages from front matter
@@ -191,8 +191,8 @@ icons and the Organization's `sameAs` in the JSON-LD.
 ### Prices
 
 `src/_data/plans.js` mirrors `public.subscription_plans` in the app (coopcircle
-`docs/12-subscriptions.md`). The prices are still proposals; when they're final,
-change them here in the same release as the app and Paystack.
+`docs/12-subscriptions.md`). Change them here in the same
+release as the app and Paystack (its Changing prices steps).
 
 ### Analytics and the cookie banner
 

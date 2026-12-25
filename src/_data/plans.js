@@ -1,7 +1,6 @@
 // The plans as they stand in the app (`public.subscription_plans`,
-// coopcircle docs/12-subscriptions.md). These prices are still proposals:
-// when they're final, update them here, in the app and in Paystack
-// (coopcircle docs/11 → Deferred work). Annual = 10 × monthly.
+// coopcircle docs/12-subscriptions.md → Changing prices: the app, Paystack and
+// this file change together). Annual = 10 × monthly.
 export default [
   {
     code: "free",
@@ -17,8 +16,8 @@ export default [
   {
     code: "starter",
     name: "Starter",
-    monthly: 15000,
-    annual: 150000,
+    monthly: 20000,
+    annual: 200000,
     blurb: "For a society getting organised.",
     members: "50 members",
     staff: "3 staff",
@@ -28,8 +27,8 @@ export default [
   {
     code: "growth",
     name: "Growth",
-    monthly: 30000,
-    annual: 300000,
+    monthly: 40000,
+    annual: 400000,
     popular: true,
     blurb: "For a growing society.",
     members: "200 members",
@@ -40,8 +39,8 @@ export default [
   {
     code: "professional",
     name: "Professional",
-    monthly: 60000,
-    annual: 600000,
+    monthly: 80000,
+    annual: 800000,
     blurb: "For societies with branches.",
     members: "500 members",
     staff: "20 staff",
