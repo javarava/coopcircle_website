@@ -8,7 +8,8 @@ plan: "Free: one contribution type. Starter and up: unlimited"
 app: "CoopStaff"
 ---
 
-1. Go to **Funds** and choose **New fund**.
+1. Go to **Funds**. Choose **New charge** for dues and levies, or
+   **New contribution** for a fund members save into.
 2. Give it a name and choose its kind. For example: monthly dues, a one-off
    levy, or a fund members save into, such as welfare.
 3. Set the **amount**, how often it is charged, and the deadline.

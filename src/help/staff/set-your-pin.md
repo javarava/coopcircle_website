@@ -25,4 +25,5 @@ with your password.
 ## Hidden amounts
 
 You can hide amounts on Home, Funds and Savings with the eye button. To show
-them again, enter your PIN. They hide again after a few minutes.
+them again, enter your PIN. They hide again after 10 minutes
+without a touch.

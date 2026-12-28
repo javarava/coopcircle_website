@@ -20,7 +20,9 @@ their branches.
 
 ## Closing a branch
 
-You can’t delete a branch that has active members. First move its members to
-another branch (see
-[Move a member to another branch](/help/staff/move-a-member/)). Then choose
-**Turn off** on the branch’s page. You can turn it on again later.
+First move its members to another branch, so you can keep serving them (see
+[Move a member to another branch](/help/staff/move-a-member/)). Then open the
+branch and choose **Deactivate branch**.
+
+Its records are kept, but you can’t add members or payments there until you
+reactivate it.

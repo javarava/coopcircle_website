@@ -11,11 +11,24 @@ You can only close a member’s account when their loans are repaid, and their
 money has been paid to them or moved.
 
 1. Open the member from **Members** and choose **Close account**.
-2. CoopCircle shows anything still open: loans, savings, funds, shares and
-   guarantees.
+2. CoopCircle shows anything still open: loans, savings, funds, shares, share
+   capital and guarantees.
 3. Clear each one. Then give the reason and confirm.
 
-After that, the member only sees a message in CoopMember with your society’s
+## Pay a member who is leaving
+
+1. Clear their loans, loan applications and guarantees first.
+2. **Share capital:** the president cancels it from the member’s page, and
+   chooses to add the money to their savings or give it back in cash. You can do
+   this even if the share capital has earned a dividend.
+3. **Savings:** on the **Close account** page, choose **Withdraw all savings**.
+   The minimum balance, notice and monthly limit don’t apply to a member who is
+   leaving.
+4. A leader approves the withdrawal. Then pay the member and record it.
+
+## After you close the account
+
+The member only sees a message in CoopMember with your society’s
 contact details. Only staff can see the reason.
 
 Members can also ask to close their own account in CoopMember. Your leaders then

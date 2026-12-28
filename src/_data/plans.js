@@ -22,7 +22,7 @@ export default [
     members: "50 members",
     staff: "3 staff",
     branches: "1 branch",
-    highlights: ["Unlimited savings and loan types", "Members pay in the app", "Main reports and statements", "Expenses"],
+    highlights: ["Unlimited savings and loan types", "Members pay in the app", "Main reports and statements", "Expenses", "Upload from Excel", "Free help moving your records"],
   },
   {
     code: "growth",
@@ -34,7 +34,7 @@ export default [
     members: "200 members",
     staff: "10 staff",
     branches: "1 branch",
-    highlights: ["Member credit scores", "Reports on dues, cash and more", "Automatic reminders", "Upload from Excel"],
+    highlights: ["Member credit scores", "Reports on dues, cash and more", "Automatic reminders", "Free help moving your records"],
   },
   {
     code: "professional",
@@ -45,7 +45,7 @@ export default [
     members: "500 members",
     staff: "20 staff",
     branches: "5 branches",
-    highlights: ["Up to 5 branches", "Approval steps and change history", "Changes over time, branches side by side"],
+    highlights: ["Up to 5 branches", "Approval steps and change history", "Changes over time, branches side by side", "Free help moving your records"],
   },
   {
     code: "enterprise",

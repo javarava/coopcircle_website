@@ -58,6 +58,19 @@ Paystack, but we will help find out what happened.
   records are kept, but it gets only the Free plan’s features and limits.
 - We don’t refund fees already paid, unless the law requires it.
 
+**Free help moving your records.** Every paid plan includes our help to bring
+your society’s existing records into CoopCircle, once, when you start. It covers
+your members, what each one has and owes, loans still being repaid, and what
+members had at the end of past years, if your books show it. It doesn’t cover
+payments month by month. Your plan’s limits still apply.
+
+- We help fill in the Excel file. Your own staff upload it, and another leader
+  confirms it.
+- Your society must be allowed to share its books with us. It is responsible for
+  checking that the figures are right before they are confirmed.
+- We use what you share only for this, and delete our copies once you confirm
+  your records are right, or decide not to go ahead.
+
 ## 7. Acceptable use
 
 Don’t use CoopCircle to break the law, to record false or dishonest payments, to
@@ -70,8 +83,8 @@ Your society owns its records. You can download all of your society’s data at
 any time, on every plan. Members can download their own. We use the data only to
 run CoopCircle, as our [privacy notice](/privacy/) explains.
 
-Our team can’t see members’ money or records day to day. We may look at a
-society’s records to investigate a payment problem or suspected fraud, or when
+Our team can’t see members’ money or records in CoopCircle day to day. We may
+look at a society’s records there to investigate a payment problem or suspected fraud, or when
 the law requires it. Each investigation:
 
 - has a written reason and ends on its own after at most 7 days;

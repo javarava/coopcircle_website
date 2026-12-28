@@ -33,6 +33,9 @@ to them.
   of birth, address, next of kin, work and photo), membership, savings, dues,
   loans, guarantees, shares, insurance cover, programme applications and the
   documents attached to them.
+- **Records a society shares for us to help move:** the record books or files it
+  gives us, with the same kinds of details, when it asks us to help bring its
+  existing records into CoopCircle.
 - **Payment and bank details:** bank account numbers, and the account names the
   bank gives us when we check an account; payment references. You enter card
   details on Paystack’s page. They never reach CoopCircle.
@@ -51,6 +54,7 @@ to them.
 | What we do                                                                                       | Why the law allows it                                                                             |
 | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
 | Run CoopCircle for your society: keep records, handle payments and approvals, send notifications | Our contract (agreement) with your society; and the society’s own reasons for keeping its records |
+| Help your society move its existing records into CoopCircle, when it asks us to                  | Our contract with your society; and the society’s own reasons for keeping its records             |
 | Create and protect your account, check bank accounts, stop fraud and misuse                      | Our contract; and our fair business need (“legitimate interests”) to keep money and accounts safe |
 | Charge societies for their plan                                                                  | Our contract                                                                                      |
 | Answer messages and requests for help                                                            | Our fair business need; and because you asked                                                     |
@@ -83,12 +87,17 @@ requires it.
 
 **Our own team** can see societies’ set-up (such as their plan and settings),
 and the online payments made through CoopCircle. They can’t see members’ money
-or records day to day. They can look at a society’s records only during an
-investigation into a payment problem or suspected fraud, or when the law
+or records in CoopCircle day to day. They can look at those records only during
+an investigation into a payment problem or suspected fraud, or when the law
 requires it. Each investigation has a written reason, ends on its own after at
 most 7 days, and is recorded. The society is told, unless that could get in the
 way, for example when its leaders may be involved. In that case a second member
 of our team must approve it first.
+
+**When we help move your society’s records**, the society chooses which books or
+files to share with us. Only the people on our team who are helping can open
+them, and only to fill in the Excel file for the society. The society’s own
+staff upload it, so our team doesn’t sign in as them.
 
 ## Where it’s stored
 
@@ -103,6 +112,10 @@ the society and the law require. When a society closes permanently, or a
 member’s account closes, we first offer the data for download. Then we delete it
 after the waiting time shown in the app. The law may require us to keep some
 records longer.
+
+When we help move a society’s records, we delete our copies of its books and
+files once the society confirms its records in CoopCircle are right, or decides
+not to go ahead.
 
 ## Keeping it safe
 
