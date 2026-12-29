@@ -1,8 +1,10 @@
 ---
 layout: layouts/base.njk
 title: Pricing and the Free plan
-description: "CoopCircle plans for cooperative societies: free for up to 10 members, then Starter, Growth, Professional and Enterprise. Pay yearly for two months free."
+description: "CoopCircle plans for cooperative societies: free for up to 10 members, then Starter, Growth, Professional and Enterprise. Request pricing for your society."
 faqs:
+  - q: "How much do the paid plans cost?"
+    a: "It depends on the plan. Send us a message on WhatsApp, or use the contact page, and tell us how many members and branches you have. We’ll send you the price and help you choose. If you pay for a year, you get two months free."
   - q: "How do we pay?"
     a: "By card, through Paystack, every month or once a year. Your president chooses a plan in CoopStaff, under More → Subscription."
   - q: "Can we change plans later?"
@@ -11,6 +13,8 @@ faqs:
     a: "CoopCircle tells you before you go over the limit, for example before you add one member too many. It asks you to move to a bigger plan. Nothing you have recorded is lost."
   - q: "What happens if we stop paying?"
     a: "When the time you paid for ends, your society moves to the Free plan. Your records stay. Your leaders can download all of your society’s data at any time."
+  - q: "What free help do we get when we start?"
+    a: "On every paid plan, we help move your records, help you set up your society, and train your executives and branch staff to use CoopStaff. There is no extra cost. Contact us when you are ready to start."
   - q: "What does the free help moving our records cover?"
     a: "One move for each society, when you start, on any paid plan: your members, what each one has and owes, loans still being repaid, and what members had at the end of past years, if your books show it. You share your books, and we help fill in the Excel file. Your own staff upload it, another leader confirms it, and your society checks that the figures are right. It doesn’t cover payments month by month. Your plan’s member limit still applies."
   - q: "Do members pay anything?"
@@ -41,6 +45,8 @@ faqs:
   { label: "Staff permissions", cells: ["Set by role", "Set by role", "Set for each person", "Set for each person", "Set for each person"] },
   { label: "Upload members and balances from Excel", cells: [false, true, true, true, true] },
   { label: "Free help moving your records", cells: [false, true, true, true, true] },
+  { label: "Free help setting up your society", cells: [false, true, true, true, true] },
+  { label: "Free training for your staff", cells: [false, true, true, true, true] },
   { label: "Approval steps and change history", cells: [false, false, false, true, true] },
   { label: "Several branches", cells: [false, false, false, true, true] },
   { group: "Reports and data" },
@@ -54,11 +60,7 @@ faqs:
     <div class="section-head mx-auto text-center">
       <p class="eyebrow justify-content-center">Pricing</p>
       <h1 class="display-page">Start free. Pay as your society grows.</h1>
-      <p class="lead mx-auto">Every plan includes CoopStaff and the CoopMember app. Prices in naira.</p>
-      <div class="billing-toggle" role="group" aria-label="How often you pay">
-        <button type="button" class="active" data-billing="monthly" aria-pressed="true">Monthly</button>
-        <button type="button" data-billing="annual" aria-pressed="false">Yearly <span>2 months free</span></button>
-      </div>
+      <p class="lead mx-auto">Every plan includes CoopStaff and the CoopMember app. Tell us about your society and we’ll send you the price.</p>
     </div>
 
     <div class="plans-grid">
@@ -67,14 +69,13 @@ faqs:
         {%- if plan.popular %}<span class="plan-badge">Most popular</span>{% endif %}
         <h2 class="h3">{{ plan.name }}</h2>
         <p class="plan-blurb">{{ plan.blurb }}</p>
-        <p class="plan-price">
-          <span data-price-monthly>{{ plan.monthly | naira }}</span><span data-price-annual hidden>{{ plan.annual | naira }}</span>
-        </p>
-        <p class="plan-period">
-          {%- if plan.monthly == 0 %}Free, for as long as you like
-          {%- else %}<span data-price-monthly>a month</span><span data-price-annual hidden>a year · save {{ (plan.monthly * 2) | naira }}</span>{% endif -%}
-        </p>
-        <a class="btn {% if plan.popular %}btn-primary{% else %}btn-outline-dark{% endif %} w-100" href="{{ site.apps.signUp }}">{{ "Start free" if plan.monthly == 0 else "Get started" }}</a>
+        <p class="plan-price">{{ plan.price }}</p>
+        <p class="plan-period">{{ "Free, for as long as you like" if plan.code == "free" else "Ask us for today’s price" }}</p>
+        {%- if plan.code == "free" %}
+        <a class="btn btn-outline-dark w-100" href="{{ site.apps.signUp }}">Start free</a>
+        {%- else %}
+        <a class="btn {% if plan.popular %}btn-primary{% else %}btn-outline-dark{% endif %} w-100" href="{{ site.company.pricingUrl }}" aria-label="Request pricing for {{ plan.name }} on WhatsApp">Request pricing</a>
+        {%- endif %}
         <ul class="plan-limits">
           <li>{{ plan.members }}</li>
           <li>{{ plan.staff }}</li>
@@ -108,9 +109,11 @@ faqs:
         <a class="btn btn-outline-dark w-100" href="/contact/">Talk to us</a>
       </div>
     </div>
-    <p class="fine-print text-center">Every society starts on Free. You pay for other plans by card, through Paystack. You can change plans at any time. Every paid plan includes <a href="#faq">free help moving your records</a>.</p>
+    <p class="fine-print text-center">Every society starts on Free. You pay for other plans by card, through Paystack. You can change plans at any time. Every paid plan includes <a href="#free-help">free help to get you started</a>.</p>
   </div>
 </section>
+
+{% include "partials/free-help.njk" %}
 
 {#- For "free cooperative society software" searches: what Free is, honestly. -#}
 {%- set free = plans | find("code", "free") %}

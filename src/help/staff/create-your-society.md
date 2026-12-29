@@ -26,5 +26,8 @@ When you finish, you are signed in as the president. Next, you can
 [invite your staff](/help/staff/invite-your-staff/) and
 [add branches](/help/staff/set-up-branches/).
 
+**We help you set up and train your staff for free** on every paid plan.
+[Contact us](/contact/) when you are ready to start.
+
 > **Tip:** Add your logo and colour in **More → Society settings → Branding**,
 > so CoopStaff and CoopMember look like your society.

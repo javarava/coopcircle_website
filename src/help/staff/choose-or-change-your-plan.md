@@ -18,4 +18,7 @@ You see the payment, your new plan, the date it renews and your new limits. In
 **More → Subscription**, the president can also change the card, change the plan
 or cancel.
 
+Every paid plan includes [free help to get you started](/pricing/#free-help):
+moving your records, setting up your society and training your staff.
+
 See [Pricing](/pricing/) for what each plan includes.

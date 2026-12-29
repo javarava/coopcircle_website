@@ -236,42 +236,6 @@
   }
 }
 
-.billing-toggle {
-  display: inline-flex;
-  gap: 0.25rem;
-  background: $white;
-  border: 1px solid $line;
-  border-radius: 999px;
-  padding: 0.25rem;
-  button {
-    border: 0;
-    background: none;
-    color: $ink-2;
-    font-weight: 600;
-    padding: 0.5rem 1.125rem;
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    span {
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: $green-deep;
-      background: $green-soft;
-      border-radius: 999px;
-      padding: 0.125rem 0.5rem;
-    }
-    &.active {
-      background: $ink;
-      color: $white;
-      span {
-        background: rgba($white, 0.15);
-        color: #8fd891;
-      }
-    }
-  }
-}
-
 .plans-grid {
   display: grid;
   gap: 1rem;

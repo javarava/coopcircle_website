@@ -71,6 +71,10 @@ payments month by month. Your plan’s limits still apply.
 - We use what you share only for this, and delete our copies once you confirm
   your records are right, or decide not to go ahead.
 
+**Free help setting up and training.** Every paid plan also includes our help to
+set up your society in CoopCircle when you start, and training for your
+executives and branch staff on using CoopStaff. We agree the dates with you.
+
 ## 7. Acceptable use
 
 Don’t use CoopCircle to break the law, to record false or dishonest payments, to

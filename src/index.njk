@@ -10,6 +10,8 @@ faqs:
     a: "Straight into your society’s own bank account, which we confirm first. Payments go through Paystack, a Nigerian payment company. CoopCircle never holds your money. Members see the small payment fee before they pay."
   - q: "Can we bring in our existing records?"
     a: "Yes. On Starter and above, you can upload your members and their balances from an Excel file, and we help you fill it in for free. Another leader checks and confirms the upload before it counts. You can undo an upload for 7 days."
+  - q: "Will you help us set up and train our staff?"
+    a: "Yes. On every paid plan, we help you set up your society, and we train your executives and branch staff to use CoopStaff. It is free."
   - q: "What happens to our data if we stop using CoopCircle?"
     a: "Your data belongs to you. On every plan, even Free, your leaders can download all of your society’s data. Every member can also download their own."
   - q: "Does it work for a society with branches?"
@@ -258,7 +260,7 @@ faqs:
             <span class="step-num">1</span>
             <div>
               <h3>Create your society</h3>
-              <p>Your president registers the society and its first branch. Then they invite the executives and branch staff.</p>
+              <p>Your president registers the society and its first branch. Then they invite the executives and branch staff. On every paid plan, we help you set up and train your staff for free.</p>
             </div>
           </li>
           <li>
@@ -280,6 +282,8 @@ faqs:
     </div>
   </div>
 </section>
+
+{% include "partials/free-help.njk" %}
 
 {#- ── Security ──────────────────────────────────────────────────────── -#}
 <section class="section section-dark">
@@ -335,7 +339,7 @@ faqs:
         <div class="plan-card{% if plan.popular %} plan-card-popular{% endif %}">
           {%- if plan.popular %}<span class="plan-badge">Most popular</span>{% endif %}
           <h3>{{ plan.name }}</h3>
-          <p class="plan-price">{{ plan.monthly | naira }}<span class="plan-per">{% if plan.monthly > 0 %} / month{% endif %}</span></p>
+          <p class="plan-price">{{ plan.price }}</p>
           <p class="plan-blurb">{{ plan.blurb }}</p>
           <ul class="plan-limits">
             <li>{{ plan.members }}</li>
@@ -346,7 +350,7 @@ faqs:
       </div>
       {%- endif %}{% endfor %}
     </div>
-    <p class="fine-print">Prices in naira. Pay for a year and get two months free. A larger society or a union? <a href="/contact/">Talk to us about Enterprise</a>.</p>
+    <p class="fine-print"><a href="{{ site.company.pricingUrl }}">Request pricing on WhatsApp</a>. Pay for a year and get two months free. A larger society or a union? <a href="/contact/">Talk to us about Enterprise</a>.</p>
   </div>
 </section>
 

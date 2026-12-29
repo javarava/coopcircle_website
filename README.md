@@ -29,7 +29,7 @@ Node 20 or later.
 ```
 src/
   _data/site.js        URLs of the apps, store links ('#' until listed), analytics
-  _data/plans.js       the plans and prices (keep in step with the app)
+  _data/plans.js       the plans and their limits (keep in step with the app)
   _data/nav.js         the header menus and footer columns
   _includes/layouts/   base.njk: <head>, header, footer, scripts
   _includes/layouts/   feature.njk: product, audience and security pages from front matter
@@ -41,7 +41,7 @@ src/
   assets/img/brand/    logos (from branding/SVG); coopcircle-logo-white.svg is for dark backgrounds
   static/              copied to the root as is: _headers (Cloudflare), robots.txt
   index.njk            the home page
-  pricing.njk          plans, monthly/yearly switch, comparison table
+  pricing.njk          plans, Request pricing, comparison table
   security.njk         security (feature layout)
   product/*.njk        product pages (feature layout; front matter only)
   for/*.njk            audience pages (feature layout)
@@ -191,8 +191,10 @@ icons and the Organization's `sameAs` in the JSON-LD.
 ### Prices
 
 `src/_data/plans.js` mirrors `public.subscription_plans` in the app (coopcircle
-`docs/12-subscriptions.md`). Change them here in the same
-release as the app and Paystack (its Changing prices steps).
+`docs/12-subscriptions.md`), without the prices. Paid plans say **On request**, and
+**Request pricing** opens WhatsApp (`site.js → company.pricingUrl`). Don’t put
+amounts on the site. Calls and WhatsApp use different numbers, both in
+`site.js → company`; the brochure has the same two.
 
 ### Analytics and the cookie banner
 
@@ -221,7 +223,7 @@ Graph and Twitter tags, and one JSON-LD block from
 
 - **Every page:** the Organization.
 - **Home:** WebSite. **Home and Pricing:** CoopStaff and CoopMember as
-  SoftwareApplication, with the monthly prices from `plans.js`.
+  SoftwareApplication, with only the Free plan’s price.
 - **Help, Product and "For …" pages:** a BreadcrumbList matching the visible
   breadcrumbs (`crumbs`, also drawn by `layouts/feature.njk`).
 - **Help articles:** TechArticle, `og:type` article and the date last changed.

@@ -44,19 +44,3 @@
     }
   });
 })();
-
-// Pricing: monthly or yearly prices.
-(() => {
-  const buttons = document.querySelectorAll("[data-billing]");
-  if (!buttons.length) return;
-  const show = (period) => {
-    buttons.forEach((b) => {
-      const on = b.dataset.billing === period;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-pressed", String(on));
-    });
-    document.querySelectorAll("[data-price-monthly]").forEach((el) => (el.hidden = period !== "monthly"));
-    document.querySelectorAll("[data-price-annual]").forEach((el) => (el.hidden = period !== "annual"));
-  };
-  buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.billing)));
-})();

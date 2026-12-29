@@ -40,10 +40,6 @@ export default function (eleventyConfig) {
   });
 
   // ── Filters ─────────────────────────────────────────────────────────────
-  // ₦7,000 — whole naira, as on the Pricing page.
-  eleventyConfig.addFilter("naira", (n) =>
-    n === null || n === undefined ? "" : "₦" + Number(n).toLocaleString("en-NG", { maximumFractionDigits: 0 }),
-  );
   eleventyConfig.addFilter("year", () => new Date().getFullYear());
   // Structured data for a <script type="application/ld+json">: "<" escaped so
   // nothing in it can close the script.

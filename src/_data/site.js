@@ -38,8 +38,13 @@ export default {
     country: "Nigeria",
     address: "", // registered address; left out of the pages while empty
     email: "hello@coopcirclehq.com",
+    // Calls and WhatsApp are different numbers. The brochure has them too.
+    phone: { text: "+234 805 666 6177", url: "tel:+2348056666177" },
+    whatsapp: { text: "+234 810 251 1920", url: "https://wa.me/2348102511920" },
+    // "Request pricing": WhatsApp with the message already written.
+    pricingUrl: "https://wa.me/2348102511920?text=Hello%20CoopCircle%2C%20please%20send%20me%20your%20prices.",
     privacyEmail: "privacy@coopcirclehq.com",
-    legalUpdated: "28 December 2026",
+    legalUpdated: "29 December 2026",
   },
 
   // Cloudflare Turnstile (spam protection on the contact form): the public

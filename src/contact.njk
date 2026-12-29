@@ -9,12 +9,20 @@ description: "Book a demo of CoopCircle, ask about plans, prices and Enterprise,
       <div class="col-lg-5">
         <p class="eyebrow">Contact us</p>
         <h1 class="display-page">Let’s talk about your society.</h1>
-        <p class="lead">Book a demo, ask about plans or Enterprise, or tell us what you need. We’ll reply by email.</p>
+        <p class="lead">Book a demo, ask about plans or Enterprise, or tell us what you need. Every paid plan includes free help moving your records, setting up and training your staff. Call us, send a WhatsApp message, or fill in the form and we’ll reply by email.</p>
 
         <div class="contact-ways">
           <a class="contact-way" href="/help/">
             <span class="mega-icon">{% icon "life-preserver" %}</span>
             <span><strong>Help Center</strong><span>Guides for staff and members.</span></span>
+          </a>
+          <a class="contact-way" href="{{ site.company.phone.url }}">
+            <span class="mega-icon">{% icon "telephone" %}</span>
+            <span><strong>Call us</strong><span>{{ site.company.phone.text }}</span></span>
+          </a>
+          <a class="contact-way" href="{{ site.company.whatsapp.url }}">
+            <span class="mega-icon">{% icon "whatsapp" %}</span>
+            <span><strong>WhatsApp</strong><span>{{ site.company.whatsapp.text }}</span></span>
           </a>
           <a class="contact-way" href="mailto:{{ site.company.email }}">
             <span class="mega-icon">{% icon "envelope" %}</span>

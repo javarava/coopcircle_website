@@ -35,7 +35,7 @@ function ogImage(url) {
 const isHelpArticle = (url) => /^\/help\/(staff|members)\/[^/]+\/$/.test(url);
 
 function schema(data) {
-  const { site, plans, page } = data;
+  const { site, page } = data;
   const url = page?.url;
   if (!url || data.noindex || !site) return null;
   const abs = (u) => new URL(u, site.url).href;
@@ -48,6 +48,7 @@ function schema(data) {
       url: site.url,
       logo: abs("/assets/img/brand/coopcircle-logo.svg"),
       email: site.company.email,
+      telephone: site.company.phone.url.replace("tel:", ""),
       description: site.description,
       areaServed: { "@type": "Country", name: "Nigeria" },
       address: { "@type": "PostalAddress", addressCountry: "NG" },
@@ -109,9 +110,8 @@ function schema(data) {
     });
   }
 
-  // The apps, with the plans' monthly prices (the Pricing page's).
+  // The apps. Only the Free plan has a price here: paid plans are on request.
   if (url === "/" || url === "/pricing/") {
-    const priced = (plans || []).filter((p) => typeof p.monthly === "number");
     graph.push(
       {
         "@type": "SoftwareApplication",
@@ -123,13 +123,7 @@ function schema(data) {
         description:
           "For a cooperative society's leaders and branch staff: members, savings, dues, loans, shares, payments, approvals and reports, across every branch.",
         publisher: org,
-        offers: priced.map((p) => ({
-          "@type": "Offer",
-          name: `${p.name}, monthly`,
-          price: p.monthly,
-          priceCurrency: "NGN",
-          url: abs("/pricing/"),
-        })),
+        offers: { "@type": "Offer", name: "Free", price: 0, priceCurrency: "NGN", url: abs("/pricing/") },
       },
       {
         "@type": "SoftwareApplication",

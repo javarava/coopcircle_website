@@ -58,6 +58,8 @@
           <p class="footer-heading">Company</p>
           <ul>
             {%- for item in nav.company %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}
+            <li><a href="{{ site.company.phone.url }}">Call {{ site.company.phone.text }}</a></li>
+            <li><a href="{{ site.company.whatsapp.url }}">WhatsApp {{ site.company.whatsapp.text }}</a></li>
           </ul>
           <p class="footer-heading mt-4">Help</p>
           <ul>
