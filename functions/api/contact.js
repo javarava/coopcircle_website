@@ -1,4 +1,6 @@
-// POST /api/contact — the website's contact form (Cloudflare Pages Function).
+// POST /api/contact — the website's contact and Request pricing forms
+// (Cloudflare Pages Function). Request pricing sends the topic "pricing": it
+// needs the society, its size and a plan, but not a message.
 //
 // Checks the fields and the Turnstile token, then sends the message with
 // Amazon SES (API v2, SendEmail with Simple content) to CONTACT_TO, BCCs the
@@ -21,6 +23,7 @@ const CONTACT_BCC = ["babatundeaniyi@gmail.com", "coopcirclesoftware@gmail.com"]
 
 const TOPICS = {
   demo: "Book a demo",
+  pricing: "Request pricing",
   sales: "Plans and pricing",
   enterprise: "Enterprise",
   help: "Help with CoopCircle",
@@ -35,6 +38,14 @@ const ROLES = {
   staff: "Branch staff",
   member: "Member",
   other: "Other",
+};
+
+const PLANS = {
+  unsure: "Not sure, help me choose",
+  starter: "Starter",
+  growth: "Growth",
+  professional: "Professional",
+  enterprise: "Enterprise",
 };
 
 const SIZES = ["Under 50", "50–200", "200–500", "500–2,000", "Over 2,000"];
@@ -63,6 +74,7 @@ export async function onRequestPost({ request, env }) {
     role: clean(body.role),
     size: clean(body.size),
     topic: clean(body.topic) || "other",
+    plan: clean(body.plan),
     message: clean(body.message, true),
   };
 
@@ -99,13 +111,18 @@ export function clean(v, multiline = false) {
 
 export function check(f) {
   if (f.name.length < 2) return "Please tell us your name.";
+  const pricing = f.topic === "pricing";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) return "Please enter a valid email address.";
   if (!f.phone) return "Please give us a phone number.";
   if (!/^[+0-9 ()-]{7,}$/.test(f.phone)) return "Please check your phone number.";
   if (!TOPICS[f.topic]) return "Please choose what it’s about.";
   if (f.role && !ROLES[f.role]) return "Please choose your role.";
   if (f.size && !SIZES.includes(f.size)) return "Please choose your society’s size.";
-  if (f.message.length < 10) return "Please write a little more in your message.";
+  if (pricing) {
+    if (!f.society) return "Please tell us your society’s name.";
+    if (!f.size) return "Please choose your society’s size.";
+    if (!PLANS[f.plan]) return "Please choose a plan.";
+  } else if (f.message.length < 10) return "Please write a little more in your message.";
   for (const [k, max] of Object.entries(LIMITS)) {
     if (f[k].length > max) return `That ${k === "society" ? "society name" : k} is too long.`;
   }
@@ -118,7 +135,10 @@ export function emailText(f) {
   if (f.society) lines.push(`Society: ${f.society}`);
   if (f.role) lines.push(`Role: ${ROLES[f.role]}`);
   if (f.size) lines.push(`Members: ${f.size}`);
-  lines.push(`About: ${TOPICS[f.topic]}`, "", f.message, "", "— Sent from the contact form on coopcirclehq.com");
+  if (f.topic === "pricing") lines.push(`Plan: ${PLANS[f.plan]}`);
+  lines.push(`About: ${TOPICS[f.topic]}`, "");
+  if (f.message) lines.push(f.message, "");
+  lines.push(`— Sent from the ${f.topic === "pricing" ? "Request pricing" : "contact"} form on coopcirclehq.com`);
   return lines.join("\n");
 }
 

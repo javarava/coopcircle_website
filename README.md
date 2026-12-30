@@ -47,9 +47,10 @@ src/
   for/*.njk            audience pages (feature layout)
   help/index.njk       the Help Center home (search, the two doors, popular articles)
   help/staff/*.md      articles for staff; help/members/*.md for members
+  request-pricing.njk  the Request pricing form (sent by contact.js, like the contact form)
   about.njk, contact.njk, privacy.md, terms.md, cookies.md
   _data/helpCategories.js  the Help Center's categories, in order
-functions/api/contact.js   the contact form (Cloudflare Pages Function)
+functions/api/contact.js   the contact and Request pricing forms (Cloudflare Pages Function)
 tools/contact.test.mjs     its tests
 tools/og-image.html    the share images' source; tools/og-images.mjs renders them (see below)
 tools/seo.test.mjs     checks the built site's search and sharing tags (npm test)
@@ -192,8 +193,9 @@ icons and the Organization's `sameAs` in the JSON-LD.
 
 `src/_data/plans.js` mirrors `public.subscription_plans` in the app (coopcircle
 `docs/12-subscriptions.md`), without the prices. Paid plans say **On request**, and
-**Request pricing** opens WhatsApp (`site.js → company.pricingUrl`). Don’t put
-amounts on the site. Calls and WhatsApp use different numbers, both in
+**Request pricing** opens the form at `/request-pricing/` (`site.js →
+company.pricingUrl`), with the plan chosen by `?plan=`. The page promises a reply
+within one business day. Don’t put amounts on the site. Calls and WhatsApp use different numbers, both in
 `site.js → company`; the brochure has the same two.
 
 ### Analytics and the cookie banner

@@ -47,7 +47,7 @@ to them.
 - **Website data:** the pages people visit, and general information about their
   browser and country, counted without cookies; if you allow analytics cookies,
   also a random code for your browser and how you move around the site; and what
-  you send us through the contact form.
+  you send us through the contact and pricing forms.
 
 ## How we use it, and why we are allowed to
 

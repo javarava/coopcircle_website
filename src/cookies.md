@@ -19,9 +19,9 @@ doesn’t need to work.
 - **Your cookie choice:** your browser remembers whether you chose **Allow** or
   **Don’t allow** for 12 months, so we don’t ask on every page. Then we ask
   again.
-- **Spam protection:** the contact form uses Cloudflare Turnstile to check you
-  are a real person, not a computer program. It may store what it needs for that
-  check, only on the contact page.
+- **Spam protection:** the contact and pricing forms use Cloudflare Turnstile to
+  check you are a real person, not a computer program. It may store what it needs
+  for that check, only on the pages with those forms.
 
 ### Change your choice
 

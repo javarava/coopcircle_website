@@ -18,6 +18,7 @@ function crumbs(data) {
   if (article) return [help, HELP_AUDIENCES[article[1]], here];
   if (/^\/help\/(staff|members|words)\/$/.test(url)) return [help, here];
   if (/^\/(product|for)\/[^/]+\/$/.test(url)) return [{ name: data.site.name, url: "/" }, here];
+  if (url === "/request-pricing/") return [{ name: "Pricing", url: "/pricing/" }, here];
   if (/^\/guides\/[^/]+\/$/.test(url)) return [{ name: "Guides", url: "/guides/" }, here];
   return [];
 }
@@ -28,7 +29,7 @@ function ogImage(url) {
   if (url.startsWith("/product/") || url.startsWith("/for/")) {
     return { file: "product", alt: "CoopCircle: savings, dues, loans and shares in one place." };
   }
-  if (url === "/pricing/") return { file: "pricing", alt: "CoopCircle pricing: start free, upgrade when you grow." };
+  if (url === "/pricing/" || url === "/request-pricing/") return { file: "pricing", alt: "CoopCircle pricing: start free, upgrade when you grow." };
   return { file: "default", alt: "CoopCircle: every naira, every member, every branch. Accounted for." };
 }
 

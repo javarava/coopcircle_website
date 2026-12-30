@@ -40,9 +40,14 @@ export default {
     email: "hello@coopcirclehq.com",
     // Calls and WhatsApp are different numbers. The brochure has them too.
     phone: { text: "+234 805 666 6177", url: "tel:+2348056666177" },
-    whatsapp: { text: "+234 810 251 1920", url: "https://wa.me/2348102511920" },
-    // "Request pricing": WhatsApp with the message already written.
-    pricingUrl: "https://wa.me/2348102511920?text=Hello%20CoopCircle%2C%20please%20send%20me%20your%20prices.",
+    whatsapp: {
+      text: "+234 810 251 1920",
+      url: "https://wa.me/2348102511920",
+      // With the message already written, the same as the brochure's.
+      messageUrl: "https://wa.me/2348102511920?text=Hello%2C%20I%20would%20like%20to%20learn%20more%20about%20CoopCircle%2C%20how%20it%20can%20benefit%20my%20cooperative%20society%2C%20and%20how%20much%20it%20costs.",
+    },
+    // "Request pricing": the form. ?plan=growth chooses the plan on it.
+    pricingUrl: "/request-pricing/",
     privacyEmail: "privacy@coopcirclehq.com",
     legalUpdated: "29 December 2026",
   },

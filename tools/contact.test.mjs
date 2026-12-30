@@ -121,6 +121,37 @@ assert.equal((await r.json()).error, "Your message didn’t send. Please try aga
 sesStatus = 200;
 console.log("ok 9 - an SES failure is reported");
 
+const pricing = { name: "Ada Obi", email: "ada@example.com", phone: "+234 803 123 4567", society: "Unity CTCS", size: "50–200", topic: "pricing", plan: "growth", "cf-turnstile-response": "good" };
+calls.length = 0;
+r = await post(pricing);
+assert.equal(r.status, 200);
+const ask = sent().body;
+assert.deepEqual(ask.ReplyToAddresses, ["ada@example.com"]);
+assert.equal(ask.Content.Simple.Subject.Data, "Request pricing: Ada Obi (Unity CTCS)");
+assert.match(ask.Content.Simple.Body.Text.Data, /Members: 50–200\nPlan: Growth/);
+assert.doesNotMatch(ask.Content.Simple.Body.Text.Data, /undefined/);
+calls.length = 0;
+r = await post({ ...pricing, plan: "unsure" });
+assert.equal(r.status, 200);
+assert.match(sent().body.Content.Simple.Body.Text.Data, /Plan: Not sure, help me choose/);
+console.log("ok 9b - a pricing request is sent, without a message");
+
+calls.length = 0;
+for (const [bad, error] of [
+  [{ email: "" }, "Please enter a valid email address."],
+  [{ email: "nope" }, "Please enter a valid email address."],
+  [{ phone: "" }, "Please give us a phone number."],
+  [{ society: "" }, "Please tell us your society’s name."],
+  [{ size: "" }, "Please choose your society’s size."],
+  [{ plan: "free" }, "Please choose a plan."],
+]) {
+  r = await post({ ...pricing, ...bad });
+  assert.equal(r.status, 422);
+  assert.equal((await r.json()).error, error);
+}
+assert.ok(!sent());
+console.log("ok 9c - a pricing request is checked");
+
 r = mod.onRequest();
 assert.equal(r.status, 405);
 console.log("ok 10 - only POST");

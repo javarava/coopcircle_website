@@ -1,5 +1,8 @@
-// The contact form: picks the topic from ?topic=, checks the fields, sends
-// to /api/contact and shows the result without leaving the page.
+// Browsers keep this file for a year: when it changes, raise ?v= in contact.njk
+// and request-pricing.njk.
+//
+// The contact and Request pricing forms: picks the topic from ?topic= or the
+// plan from ?plan=, checks the fields, sends to /api/contact and shows the result without leaving the page.
 (() => {
   const form = document.getElementById("contact-form");
   if (!form) return;
@@ -7,8 +10,13 @@
   const send = document.getElementById("contact-send");
   const done = document.getElementById("contact-done");
 
-  const topic = new URLSearchParams(location.search).get("topic");
-  if (topic && form.topic.querySelector(`option[value="${CSS.escape(topic)}"]`)) form.topic.value = topic;
+  const sendLabel = send.textContent;
+
+  const asked = new URLSearchParams(location.search);
+  for (const name of ["topic", "plan"]) {
+    const value = asked.get(name);
+    if (value && form[name]?.querySelector(`option[value="${CSS.escape(value)}"]`)) form[name].value = value;
+  }
 
   const say = (text, isError) => {
     status.textContent = text || "";
@@ -44,7 +52,7 @@
       window.turnstile?.reset();
     } finally {
       send.disabled = false;
-      send.textContent = "Send message";
+      send.textContent = sendLabel;
     }
   });
 })();
