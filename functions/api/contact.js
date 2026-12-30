@@ -35,7 +35,7 @@ const TOPICS = {
 const ROLES = {
   president: "President or chairman",
   executive: "Other executive",
-  staff: "Branch staff",
+  staff: "Staff",
   member: "Member",
   other: "Other",
 };

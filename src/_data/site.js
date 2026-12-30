@@ -4,7 +4,7 @@ export default {
   name: "CoopCircle",
   url: "https://coopcirclehq.com",
   description:
-    "Savings, dues, loans and payments for every branch of your cooperative society, and an app where members can see their own accounts.",
+    "Your cooperative society’s savings, dues, loans and payments in one place, and an app where members can see their own accounts.",
   locale: "en_NG",
 
   apps: {

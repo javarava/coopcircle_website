@@ -87,6 +87,11 @@ English as a second language, on a phone.
   repo's `docs/10-conventions.md` (**Words**). For example, "Payment to member",
   not "payout". Explain money words the first time they appear, or link to the
   Help Center's "Words we use" page.
+- **Branches in few places.** Most societies have one office, so say “at the
+  office”, “staff” and “the whole society”. Branches belong in one home page
+  question, the Pricing table, one part of the Cash and staff page, and a short
+  line on the farmers’ and multipurpose pages. Help guides name them where
+  CoopStaff does.
 - **Avoid:**
 
   | Don’t write                                                    | Write                       |
@@ -182,7 +187,7 @@ the app store buttons open in a new tab automatically, with `rel="noopener"` and
 `appStore` is `null` until the iPhone apps are listed: the footer then shows an
 "App Store, coming soon" badge with no link, and pages say the iPhone app is
 coming soon. When they're listed, set the links, and update the FAQ answers and
-help articles that say "coming soon". The "For members", "For branch staff" and
+help articles that say "coming soon". The "For members", "For staff" and
 "For leadership" pages show where to get their app under the hero (`hero.app:
 member` or `staff`, from `partials/store-links.njk`).
 

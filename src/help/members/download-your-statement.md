@@ -13,5 +13,5 @@ app: "CoopMember"
 3. Choose **View statement**, then **Share or save** or **Print**.
 
 It is the same statement your society’s staff can print for you. If you don’t
-see **Statement**, your society’s plan doesn’t include it. Ask your branch for a
+see **Statement**, your society’s plan doesn’t include it. Ask your society for a
 printed copy.

@@ -16,4 +16,4 @@ app: "CoopMember"
   and payments.
 
 Payments appear as soon as your society records them. If something looks wrong,
-ask your branch.
+ask your society’s office.

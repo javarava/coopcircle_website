@@ -21,4 +21,4 @@ The payment goes straight into your society’s own bank account, and is added t
 what you paid for. You get a receipt in your notifications.
 
 > If you don’t see the pay buttons, your society doesn’t take payments in the
-> app yet. Pay at your branch as usual.
+> app yet. Pay at your society’s office as usual.

@@ -11,7 +11,7 @@ app: "CoopStaff"
 
 Set your share rules in **More → Society settings → Share capital**. Give a
 member shares when you register them, or later from their page. They pay over
-time, at the branch or in CoopMember.
+time, at the office or in CoopMember.
 
 **More → Share register** shows who owns which shares on any date. Download it
 as a PDF or a spreadsheet (CSV), or print it (paid plans). When a member has

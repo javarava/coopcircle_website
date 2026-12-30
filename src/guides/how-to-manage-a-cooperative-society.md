@@ -7,7 +7,7 @@ related:
   - "/for/leadership/"
   - "/for/treasurers/"
   - "/product/reports/"
-  - "/product/branches/"
+  - "/product/cash-and-staff/"
 ---
 
 A cooperative society belongs to its members. The people who run it (the

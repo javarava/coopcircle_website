@@ -2,7 +2,7 @@
 // category by `slug` in front matter.
 export default {
   staff: [
-    { slug: "getting-started", title: "Getting started", icon: "rocket-takeoff", text: "Create your society, invite your team and set up branches." },
+    { slug: "getting-started", title: "Getting started", icon: "rocket-takeoff", text: "Create your society, invite your team and choose your settings." },
     { slug: "members", title: "Members", icon: "people", text: "Register members, invite them to the app, move and close accounts." },
     { slug: "savings", title: "Savings", icon: "piggy-bank", text: "Savings types, deposits and withdrawals." },
     { slug: "dues-funds", title: "Dues and funds", icon: "calendar-check", text: "Dues, levies and contribution funds." },

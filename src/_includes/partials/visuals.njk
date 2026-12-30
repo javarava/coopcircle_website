@@ -9,7 +9,7 @@
     <p class="ui-meta">Next interest posting 31 Dec</p>
     <div class="ui-progress mt-3"><i style="--w: 64%"></i></div>
     <p class="ui-meta">School fees target · ₦320,000 of ₦500,000</p>
-    <div class="ui-row mt-2"><span class="ui-avatar">{% icon "arrow-down-left" %}</span><span><strong>Deposit</strong> · cash at Ikeja</span><b>₦20,000</b></div>
+    <div class="ui-row mt-2"><span class="ui-avatar">{% icon "arrow-down-left" %}</span><span><strong>Deposit</strong> · cash</span><b>₦20,000</b></div>
     <div class="ui-row"><span class="ui-avatar">{% icon "percent" %}</span><span><strong>Interest</strong> · Q3</span><b>₦8,140</b></div>
     <div class="ui-row"><span class="ui-avatar">{% icon "arrow-up-right" %}</span><span><strong>Withdrawal</strong> · approved</span><b>−₦50,000</b></div>
   </div>
@@ -85,7 +85,7 @@
 {%- elif name == "approvals" %}
   <div class="ui-panel">
     <p class="ui-label">Payment approvals · 3 waiting</p>
-    <div class="ui-row"><span class="ui-avatar">AO</span><span><strong>Amaka O.</strong> · savings · transfer<br><span class="ui-meta">Recorded by Kunle at Ikeja</span></span><em class="ui-pill">Approve</em></div>
+    <div class="ui-row"><span class="ui-avatar">AO</span><span><strong>Amaka O.</strong> · savings · transfer<br><span class="ui-meta">Recorded by Kunle</span></span><em class="ui-pill">Approve</em></div>
     <div class="ui-row"><span class="ui-avatar">TB</span><span><strong>Tunde B.</strong> · loan repayment<br><span class="ui-meta">Claimed by the member</span></span><em class="ui-pill">Approve</em></div>
     <div class="ui-row"><span class="ui-avatar">FI</span><span><strong>Fatima I.</strong> · dues · cash<br><span class="ui-meta">Recorded by you</span></span><span class="ui-tag">Someone else approves</span></div>
   </div>
@@ -100,9 +100,39 @@
       <div class="ui-tr"><span>Abeokuta</span><span>₦975k</span><span class="text-warn-ui">₦42,500</span></div>
     </div>
   </div>
+{%- elif name == "cash-by-staff" %}
+  <div class="ui-panel">
+    <p class="ui-label">Cash at hand · by staff member</p>
+    <p class="ui-figure-sm">₦128,500.00</p>
+    <p class="ui-meta">To be handed in by Friday</p>
+    <div class="ui-row mt-2"><span class="ui-avatar">KB</span><span><strong>Kunle B.</strong><br><span class="ui-meta">12 payments</span></span><b>₦86,000</b></div>
+    <div class="ui-row"><span class="ui-avatar">NA</span><span><strong>Ngozi A.</strong><br><span class="ui-meta">5 payments</span></span><b>₦42,500</b></div>
+    <div class="ui-row"><span class="ui-avatar">TB</span><span><strong>Tunde B.</strong><br><span class="ui-meta">Confirmed by the treasurer</span></span><span class="ui-tag ui-tag-green">Handed in</span></div>
+  </div>
+{%- elif name == "farm-loan" %}
+  <div class="ui-panel">
+    <p class="ui-label">Farm Input Loan · Bisi A.</p>
+    <p class="ui-figure-sm">₦180,000.00</p>
+    <p class="ui-meta">For seed and fertiliser · paid to Bisi on 4 May</p>
+    <div class="ui-progress mt-3"><i style="--w: 50%"></i></div>
+    <p class="ui-meta">₦99,000 of ₦198,000 repaid</p>
+    <div class="ui-row mt-2"><span class="ui-avatar">{% icon "calendar-check" %}</span><span><strong>October</strong> · after harvest</span><span class="ui-tag ui-tag-green">Paid</span></div>
+    <div class="ui-row"><span class="ui-avatar">{% icon "calendar-event" %}</span><span><strong>November</strong> · ₦49,500</span><span class="ui-tag ui-tag-amber">Next</span></div>
+    <div class="ui-row"><span class="ui-avatar">{% icon "calendar-event" %}</span><span><strong>December</strong> · ₦49,500</span><span class="ui-tag">To come</span></div>
+  </div>
+{%- elif name == "profit-loss" %}
+  <div class="ui-panel">
+    <p class="ui-label">Profit and loss · 2026</p>
+    <div class="ui-line"><span>Loan interest</span><b>₦3,240,000</b></div>
+    <div class="ui-line"><span>Fees</span><b>₦410,000</b></div>
+    <div class="ui-line ui-line-total"><span>Income</span><b>₦3,650,000</b></div>
+    <div class="ui-line"><span>Interest paid on savings</span><b>₦1,180,000</b></div>
+    <div class="ui-line"><span>Expenses</span><b>₦720,000</b></div>
+    <div class="ui-line ui-line-total"><span>Surplus</span><b class="text-success-ui">₦1,750,000</b></div>
+  </div>
 {%- elif name == "remittance" %}
   <div class="ui-panel ui-panel-narrow">
-    <p class="ui-label">Cash to hand in · Yaba</p>
+    <p class="ui-label">Cash to hand in</p>
     <p class="ui-figure-sm">₦86,000.00</p>
     <div class="ui-line"><span>Savings</span><b>₦52,000</b></div>
     <div class="ui-line"><span>Dues and levies</span><b>₦24,000</b></div>
@@ -170,7 +200,7 @@
 {%- elif name == "notice" %}
   <div class="ui-panel ui-panel-narrow">
     <div class="d-flex gap-2 align-items-center mb-2"><span class="ui-avatar">{% icon "megaphone" %}</span><span><strong>Annual general meeting</strong><br><span class="ui-meta">To all members · pinned</span></span></div>
-    <p class="mb-2">Our AGM is on Saturday 13 December at 10am, at the Ikeja secretariat. The agenda is attached.</p>
+    <p class="mb-2">Our AGM is on Saturday 13 December at 10am, at the society’s secretariat. The agenda is attached.</p>
     <div class="ui-attach">{% icon "file-earmark-pdf" %} AGM agenda 2026.pdf</div>
     <p class="ui-meta mt-2">{% icon "eye" %} Read by 131 members</p>
   </div>
@@ -283,7 +313,7 @@
     <p class="ui-label">Notice board</p>
     <div class="ui-row"><span class="ui-avatar">{% icon "pin-angle-fill" %}</span><span><strong>Annual general meeting</strong><br><span class="ui-meta">Everyone · pinned · read by 131</span></span></div>
     <div class="ui-row"><span class="ui-avatar ui-avatar-green">{% icon "calendar-event" %}</span><span><strong>December dues are due on the 5th</strong><br><span class="ui-meta">Members · scheduled for 1 Dec</span></span></div>
-    <div class="ui-row"><span class="ui-avatar">{% icon "people" %}</span><span><strong>Staff training at Yaba</strong><br><span class="ui-meta">Staff · Yaba branch</span></span></div>
+    <div class="ui-row"><span class="ui-avatar">{% icon "people" %}</span><span><strong>Staff training on Friday</strong><br><span class="ui-meta">Staff · read by 9</span></span></div>
   </div>
 {%- elif name == "account-change" %}
   <div class="ui-panel ui-panel-narrow">

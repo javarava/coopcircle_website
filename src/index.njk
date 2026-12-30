@@ -1,21 +1,21 @@
 ---
 layout: layouts/base.njk
 title: "Cooperative society software for Nigeria"
-description: "Cooperative society software for Nigeria: savings, dues, loans and payments for every branch of your co-operative, and an app for members’ own accounts."
+description: "Cooperative society software for Nigeria: your co-operative’s savings, dues, loans and payments in one place, and an app for members’ own accounts."
 bodyClass: page-home
 faqs:
   - q: "Do all our members need smartphones?"
-    a: "No. Branch staff record cash, transfers and POS payments for every member in CoopStaff. Members who have a smartphone can also use CoopMember to check their balances, apply for loans and pay in. Get it on Google Play for Android, or use it in any web browser. The iPhone app is coming soon."
+    a: "No. Your staff record cash, transfers and POS payments for every member in CoopStaff. Members who have a smartphone can also use CoopMember to check their balances, apply for loans and pay in. Get it on Google Play for Android, or use it in any web browser. The iPhone app is coming soon."
   - q: "When members pay online, where does the money go?"
     a: "Straight into your society’s own bank account, which we confirm first. Payments go through Paystack, a Nigerian payment company. CoopCircle never holds your money. Members see the small payment fee before they pay."
   - q: "Can we bring in our existing records?"
     a: "Yes. On Starter and above, you can upload your members and their balances from an Excel file, and we help you fill it in for free. Another leader checks and confirms the upload before it counts. You can undo an upload for 7 days."
   - q: "Will you help us set up and train our staff?"
-    a: "Yes. On every paid plan, we help you set up your society, and we train your executives and branch staff to use CoopStaff. It is free."
+    a: "Yes. On every paid plan, we help you set up your society, and we train your executives and staff to use CoopStaff. It is free."
   - q: "What happens to our data if we stop using CoopCircle?"
     a: "Your data belongs to you. On every plan, even Free, your leaders can download all of your society’s data. Every member can also download their own."
   - q: "Does it work for a society with branches?"
-    a: "Yes. Each branch records its own payments and hands in the cash it collects. Leaders can see all branches together, or one branch at a time. The Professional plan allows up to 5 branches. Enterprise has no limit."
+    a: "Yes. Each one records its own payments and hands in its cash, and leaders see the whole society. Professional has up to 5 branches, and Enterprise has no limit."
 ---
 {#- ── Hero ──────────────────────────────────────────────────────────── -#}
 <section class="hero">
@@ -23,7 +23,7 @@ faqs:
     <div class="row align-items-center g-5">
       <div class="col-xl-6">
         <p class="eyebrow">Cooperative society software</p>
-        <h1 class="display-hero">Every naira, every member, every branch. <span class="text-accent">Recorded and safe.</span></h1>
+        <h1 class="display-hero">Every naira, every member, every record. <span class="text-accent">Safe in one place.</span></h1>
         <p class="lead">CoopCircle is cooperative society management software. It keeps your society’s savings, dues, loans and payments in one place. Your leaders approve what matters, and your members can see their own accounts on their phone.</p>
         <div class="hero-actions">
           <a class="btn btn-primary btn-lg" href="{{ site.apps.signUp }}">Start free</a>
@@ -87,7 +87,7 @@ faqs:
             <ul class="check-list">
               <li>Savings with interest, target savings and regular savings plans.</li>
               <li>Dues, levies and funds charged on time. You can see who hasn’t paid.</li>
-              <li>Branch staff record cash, transfer and POS payments, with the receipt.</li>
+              <li>Staff record cash, transfer and POS payments, with the receipt.</li>
               <li>If your society wants, a leader checks each payment before it counts.</li>
             </ul>
             <a class="link-arrow" href="/product/savings/">More on savings and dues {% icon "arrow-right" %}</a>
@@ -164,7 +164,7 @@ faqs:
             <ul class="check-list">
               <li>Member statements as a PDF, for any dates you choose.</li>
               <li>Reports on savings, loans, unpaid repayments, dues, cash hand-ins and expenses.</li>
-              <li>On bigger plans: changes over 24 months, and each branch side by side.</li>
+              <li>On bigger plans: how your savings, loans and dues change over 24 months.</li>
               <li>Download them as a PDF or a spreadsheet (CSV), or have them emailed to you regularly.</li>
             </ul>
             <a class="link-arrow" href="/product/reports/">More on reports {% icon "arrow-right" %}</a>
@@ -213,23 +213,23 @@ faqs:
   <div class="container-xl">
     <div class="section-head">
       <p class="eyebrow">Built for everyone in the society</p>
-      <h2>Leaders, branch staff and members each get what they need.</h2>
+      <h2>Leaders, staff and members each get what they need.</h2>
     </div>
     <div class="row g-4">
       <div class="col-lg-4">
         <a class="audience-card" href="/for/leadership/">
           <span class="audience-icon">{% icon "bank" %}</span>
           <h3>Leadership</h3>
-          <p>See funds, loans and every branch on one screen. Approve withdrawals and loans with your PIN. No money leaves the society until you approve it.</p>
+          <p>See funds, loans and members on one screen. Approve withdrawals and loans with your PIN. No money leaves the society until you approve it.</p>
           <span class="link-arrow">For presidents and executives {% icon "arrow-right" %}</span>
         </a>
       </div>
       <div class="col-lg-4">
-        <a class="audience-card" href="/for/branch-staff/">
+        <a class="audience-card" href="/for/staff/">
           <span class="audience-icon">{% icon "people" %}</span>
-          <h3>Branch staff</h3>
+          <h3>Staff</h3>
           <p>Register members, record payments quickly and hand in the cash you collect. No more checking notebooks at the end of the month.</p>
-          <span class="link-arrow">For secretaries and branch admins {% icon "arrow-right" %}</span>
+          <span class="link-arrow">For secretaries and staff {% icon "arrow-right" %}</span>
         </a>
       </div>
       <div class="col-lg-4">
@@ -260,7 +260,7 @@ faqs:
             <span class="step-num">1</span>
             <div>
               <h3>Create your society</h3>
-              <p>Your president registers the society and its first branch. Then they invite the executives and branch staff. On every paid plan, we help you set up and train your staff for free.</p>
+              <p>Your president registers the society. Then they invite the executives and staff. On every paid plan, we help you set up and train your staff for free.</p>
             </div>
           </li>
           <li>
@@ -344,7 +344,7 @@ faqs:
           <ul class="plan-limits">
             <li>{{ plan.members }}</li>
             <li>{{ plan.staff }}</li>
-            <li>{{ plan.branches }}</li>
+            {%- if plan.branches %}<li>{{ plan.branches }}</li>{% endif %}
           </ul>
         </div>
       </div>

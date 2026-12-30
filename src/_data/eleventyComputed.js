@@ -30,7 +30,7 @@ function ogImage(url) {
     return { file: "product", alt: "CoopCircle: savings, dues, loans and shares in one place." };
   }
   if (url === "/pricing/" || url === "/request-pricing/") return { file: "pricing", alt: "CoopCircle pricing: start free, upgrade when you grow." };
-  return { file: "default", alt: "CoopCircle: every naira, every member, every branch. Accounted for." };
+  return { file: "default", alt: "CoopCircle: every naira, every member, every record. Safe in one place." };
 }
 
 const isHelpArticle = (url) => /^\/help\/(staff|members)\/[^/]+\/$/.test(url);
@@ -122,7 +122,7 @@ function schema(data) {
         operatingSystem: site.stores.staff.appStore ? "Android, iOS, web browser" : "Android, web browser",
         installUrl: site.stores.staff.googlePlay,
         description:
-          "For a cooperative society's leaders and branch staff: members, savings, dues, loans, shares, payments, approvals and reports, across every branch.",
+          "For a cooperative society's leaders and staff: members, savings, dues, loans, shares, payments, approvals and reports.",
         publisher: org,
         offers: { "@type": "Offer", name: "Free", price: 0, priceCurrency: "NGN", url: abs("/pricing/") },
       },

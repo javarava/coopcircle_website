@@ -1,6 +1,7 @@
 // The plans as they stand in the app (`public.subscription_plans`, coopcircle
 // docs/12-subscriptions.md). Paid plans show no amounts: societies ask for
-// prices (site.js → company.pricingUrl).
+// prices (site.js → company.pricingUrl). `branches` only where a plan has
+// several: most societies have one office (README → Writing).
 export default [
   {
     code: "free",
@@ -9,7 +10,6 @@ export default [
     blurb: "Try CoopCircle with a small group.",
     members: "10 members",
     staff: "2 staff",
-    branches: "1 branch",
     highlights: ["Savings, dues and loans", "CoopMember app", "Downloading all your data"],
   },
   {
@@ -19,7 +19,6 @@ export default [
     blurb: "For a society getting organised.",
     members: "50 members",
     staff: "3 staff",
-    branches: "1 branch",
     highlights: ["Unlimited savings and loan types", "Members pay in the app", "Main reports and statements", "Expenses", "Upload from Excel", "Free help moving your records", "Free set-up and staff training"],
   },
   {
@@ -30,7 +29,6 @@ export default [
     blurb: "For a growing society.",
     members: "200 members",
     staff: "10 staff",
-    branches: "1 branch",
     highlights: ["Member credit scores", "Reports on dues, cash and more", "Automatic reminders", "Free help moving your records", "Free set-up and staff training"],
   },
   {
@@ -41,7 +39,7 @@ export default [
     members: "500 members",
     staff: "20 staff",
     branches: "5 branches",
-    highlights: ["Up to 5 branches", "Approval steps and change history", "Changes over time, branches side by side", "Free help moving your records", "Free set-up and staff training"],
+    highlights: ["Approval steps and change history", "Reports on changes over time", "Free help moving your records", "Free set-up and staff training"],
   },
   {
     code: "enterprise",

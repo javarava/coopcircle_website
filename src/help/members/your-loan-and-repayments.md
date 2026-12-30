@@ -14,5 +14,5 @@ Open the loan from **Loans** to see:
 - the **payments** you have made, each with its details;
 - what is left to pay.
 
-Repay at your branch. Or use **Make payment** on the loan, if your society takes
+Repay at your society’s office. Or use **Make payment** on the loan, if your society takes
 payments in the app.

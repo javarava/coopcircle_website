@@ -1,3 +1,7 @@
+# Pages renamed so they don't lead with branches (Dec 2026).
+/product/branches/                      /product/cash-and-staff/                 301
+/for/branch-staff/                      /for/staff/                              301
+
 # Help articles renamed for plain words (Nov 2026).
 /help/staff/reverse-a-payment/          /help/staff/cancel-a-payment/        301
 /help/staff/set-up-loan-products/       /help/staff/set-up-loan-types/       301

@@ -1,7 +1,7 @@
 ---
 title: "Run and download a report"
-description: "Choose a report, the dates and the branch, then download it as a PDF or a spreadsheet (CSV)."
-metaDescription: "Run a CoopCircle report: choose the report, the dates and the branch, then download it as a PDF or a spreadsheet (CSV) from CoopStaff."
+description: "Choose a report and the dates, then download it as a PDF or a spreadsheet (CSV)."
+metaDescription: "Run a CoopCircle report: choose the report and the dates, then download it as a PDF or a spreadsheet (CSV) from CoopStaff."
 category: "reports"
 order: 1
 plan: "Starter and up"
