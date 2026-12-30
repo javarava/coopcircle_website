@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- set pageTitle = (title + " · " + site.name) if title else (site.name + " · Software for cooperative societies") %}
+  {#- metaTitle: a shorter title for search and sharing, where `title` is the heading. #}
+  {%- set pageTitle = ((metaTitle or title) + " · " + site.name) if title else (site.name + " · Software for cooperative societies") %}
   {#- metaDescription: for search and sharing only, where `description` is also the page’s lead. #}
   {%- set pageDescription = metaDescription or description or site.description %}
   {%- set isArticle = page.url.startsWith("/help/staff/") or page.url.startsWith("/help/members/") %}
-  {%- set isArticle = (isArticle and page.url != "/help/staff/" and page.url != "/help/members/") or (page.url.startsWith("/guides/") and page.url != "/guides/") %}
+  {%- set isArticle = (isArticle and page.url != "/help/staff/" and page.url != "/help/members/") or (page.url.startsWith("/guides/") and page.url != "/guides/") or (published and author) %}
   {%- set canonical = page.url | absolute(site.url) %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDescription }}">
@@ -26,7 +27,12 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ ogImage.alt }}">
   {%- if isArticle %}
-  <meta property="article:modified_time" content="{{ page.date.toISOString() }}">
+  {%- if published %}
+  <meta property="article:published_time" content="{{ published.toISOString() }}">
+  <meta property="article:author" content="{{ ('/blog/authors/' + author + '/') | absolute(site.url) }}">
+  <meta name="author" content="{{ authors[author].name }}">
+  {%- endif %}
+  <meta property="article:modified_time" content="{{ (updated or published or page.date).toISOString() }}">
   {%- endif %}
   <meta name="twitter:card" content="summary_large_image">
 
@@ -35,6 +41,7 @@
   <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="alternate" type="application/rss+xml" title="CoopCircle Blog" href="/blog/feed.xml">
 
   {%- if schema %}
   <script type="application/ld+json">{{ schema | jsonLd | safe }}</script>

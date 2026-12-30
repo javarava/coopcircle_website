@@ -1,0 +1,14 @@
+{#- Blog posts as cards: set `posts` and `postHeading` ("h2" or "h3") first. -#}
+<div class="post-grid">
+  {%- for p in posts %}
+  <article class="post-card">
+    <p class="post-card-meta">
+      <span class="help-tag help-tag-plan">{{ (blogCategories | find("slug", p.data.category)).name }}</span>
+      <time datetime="{{ p.data.published | isoDate }}">{{ p.data.published | longDate }}</time>
+    </p>
+    <{{ postHeading }} class="h4"><a href="{{ p.url }}">{{ p.data.title }}</a></{{ postHeading }}>
+    <p>{{ p.data.description }}</p>
+    <p class="post-card-by">By {{ authors[p.data.author].name }}</p>
+  </article>
+  {%- endfor %}
+</div>

@@ -56,7 +56,19 @@ Paystack, but we will help find out what happened.
   prices or plans. If we do, we will tell you before your next payment is due.
 - If a society doesn’t pay for its plan again, it moves to the Free plan. Its
   records are kept, but it gets only the Free plan’s features and limits.
-- We don’t refund fees already paid, unless the law requires it.
+- Apart from the 30-day guarantee below, we don’t refund fees already paid,
+  unless the law requires it.
+
+**30-day money-back guarantee.** If your society isn’t satisfied with
+CoopCircle, tell us within 30 days of its first payment for a paid plan and we
+will refund that payment in full.
+
+- It applies once for each society, whether you paid for a month or a year. It
+  doesn’t cover later payments, such as renewals.
+- To ask for a refund, your society’s president should contact us by email,
+  phone or WhatsApp. You don’t have to prove that anything went wrong.
+- Once we refund you, your society moves to the Free plan. Its records are kept,
+  and you can still download them.
 
 **Free help moving your records.** Every paid plan includes our help to bring
 your society’s existing records into CoopCircle, once, when you start. It covers

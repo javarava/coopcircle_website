@@ -20,10 +20,18 @@ function crumbs(data) {
   if (/^\/(product|for)\/[^/]+\/$/.test(url)) return [{ name: data.site.name, url: "/" }, here];
   if (url === "/request-pricing/") return [{ name: "Pricing", url: "/pricing/" }, here];
   if (/^\/guides\/[^/]+\/$/.test(url)) return [{ name: "Guides", url: "/guides/" }, here];
+  if (/^\/blog\/authors\/[^/]+\/$/.test(url) || isPost(url)) return [{ name: "Blog", url: "/blog/" }, here];
+  if (/^\/tools\/[^/]+\/$/.test(url)) return [{ name: "Tools", url: "/tools/" }, here];
   return [];
 }
 
-function ogImage(url) {
+const isPost = (url) => /^\/blog\/(?!authors\/)[^/]+\/$/.test(url);
+
+// A page can name its own (shareImage and shareImageAlt); README → The share images.
+function ogImage(url, data) {
+  if (data.shareImage) return { file: data.shareImage, alt: data.shareImageAlt || data.title };
+  if (url.startsWith("/blog/")) return { file: "blog", alt: "The CoopCircle blog: news and advice for cooperative societies." };
+  if (url.startsWith("/tools/") || url === "/resources/") return { file: "tools", alt: "Free tools for cooperative societies, from CoopCircle." };
   if (url.startsWith("/guides/")) return { file: "guides", alt: "CoopCircle guides: running a cooperative society, explained." };
   if (url.startsWith("/help/")) return { file: "help", alt: "CoopCircle Help Center: step-by-step help for staff and members." };
   if (url.startsWith("/product/") || url.startsWith("/for/")) {
@@ -111,6 +119,59 @@ function schema(data) {
     });
   }
 
+  const person = (key) => {
+    const a = data.authors[key];
+    return {
+      "@type": "Person",
+      "@id": `${abs(`/blog/authors/${key}/`)}#person`,
+      name: a.name,
+      url: abs(`/blog/authors/${key}/`),
+      jobTitle: a.jobTitle,
+      description: a.bio,
+      worksFor: org,
+      ...(a.photo ? { image: abs(a.photo) } : {}),
+      ...(a.links.length ? { sameAs: a.links.map((l) => l.url) } : {}),
+    };
+  };
+
+  if (isPost(url)) {
+    graph.push({
+      "@type": "BlogPosting",
+      "@id": `${abs(url)}#post`,
+      headline: data.title,
+      description: data.metaDescription || data.description,
+      url: abs(url),
+      mainEntityOfPage: abs(url),
+      inLanguage: "en-NG",
+      datePublished: data.published.toISOString(),
+      dateModified: (data.updated || data.published).toISOString(),
+      image: abs(`/assets/img/og/${data.ogImage.file}.png`),
+      articleSection: data.blogCategories.find((c) => c.slug === data.category)?.name,
+      author: person(data.author),
+      publisher: org,
+    });
+  }
+
+  if (/^\/blog\/authors\//.test(url) && data.authorKey) {
+    graph.push({ "@type": "ProfilePage", url: abs(url), mainEntity: person(data.authorKey) });
+  }
+
+  if (/^\/tools\/[^/]+\/$/.test(url)) {
+    graph.push({
+      "@type": "WebApplication",
+      name: data.title,
+      description: data.metaDescription || data.description,
+      url: abs(url),
+      inLanguage: "en-NG",
+      applicationCategory: "FinanceApplication",
+      operatingSystem: "Any",
+      browserRequirements: "Requires JavaScript",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: 0, priceCurrency: "NGN" },
+      publisher: org,
+    });
+  }
+
   // The apps. Only the Free plan has a price here: paid plans are on request.
   if (url === "/" || url === "/pricing/") {
     graph.push(
@@ -172,6 +233,6 @@ const slug = (s) =>
 
 export default {
   crumbs,
-  ogImage: (data) => ogImage(data.page?.url || ""),
+  ogImage: (data) => ogImage(data.page?.url || "", data),
   schema,
 };

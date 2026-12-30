@@ -19,7 +19,7 @@ npm install
 npm run dev      # http://localhost:8080, reloads as you edit (no search)
 npm run build    # builds into _site/ and the Help Center's search index
 npm run preview  # build, then serve _site/ with search working
-npm test         # the contact form function's tests
+npm test         # the contact form, the copy, the calculators and SEO (build first)
 ```
 
 Node 20 or later.
@@ -45,6 +45,10 @@ src/
   security.njk         security (feature layout)
   product/*.njk        product pages (feature layout; front matter only)
   for/*.njk            audience pages (feature layout)
+  resources.njk        the Resources page: tools, latest posts and help
+  blog/posts/*.md      blog posts; blog/author.njk makes each author's page
+  tools/*.njk          the free calculators (tool layout)
+  _data/authors.js, blogCategories.js, tools.js   who writes, the categories, the tools
   help/index.njk       the Help Center home (search, the two doors, popular articles)
   help/staff/*.md      articles for staff; help/members/*.md for members
   request-pricing.njk  the Request pricing form (sent by contact.js, like the contact form)
@@ -105,6 +109,7 @@ English as a second language, on a phone.
   | reconcile                                                      | check, match                |
   | seamless, streamline, leverage, robust, empower(s) (as a verb) | say what actually happens   |
   | finally, actually, simply, just                                | (leave it out)              |
+  | work out, worked out (a figure)                                | calculate, calculated       |
   | onboarding                                                     | setting up, getting started |
   | reach out                                                      | contact us                  |
   | ledgers                                                        | record books                |
@@ -137,6 +142,58 @@ Write numbered steps with the app's own button names in **bold**, as they appear
 in the apps. Check them against the app (coopcircle `docs/07` and `docs/08`)
 when screens change. Search is built by Pagefind from the articles only
 (`data-pagefind-body`).
+
+### Resources, and what goes where
+
+The **Resources** menu (`nav.js → resources`, `tools.js`) holds the Blog, the
+free tools and the Help Center. Posts are dated and move down the list, so
+anything people come back to (a calculator, a file) goes in `/tools/`, with a
+post linking to it.
+
+### Blog
+
+Each post is a Markdown file in `src/blog/posts/`; its URL is `/blog/<file
+name>/`. Don't rename a published file without a redirect in
+`static/_redirects`. Front matter:
+
+```yaml
+---
+title: "The heading on the page"
+metaTitle: "Optional: a shorter title for search (under 46 characters)"
+crumbTitle: "Optional: a short name for the breadcrumbs"
+description: "The lead under the heading, and on the cards."
+metaDescription: "For search and sharing, 120–160 characters."
+published: 2026-12-30
+updated: 2027-01-15            # optional: when the advice itself changes
+author: tunde-aniyi            # a key in src/_data/authors.js
+category: running-your-society # a slug in src/_data/blogCategories.js
+shareImage: blog-my-post       # optional: its own share image (below)
+shareImageAlt: "What the image says."
+related: ["/tools/loan-calculator/", "/product/loans/"]  # from tools.js and nav.js
+---
+```
+
+Start sections with `##`; they make the "In this post" list. Link to at least
+one tool, product page or guide. The byline, author box, reading time, share
+buttons, RSS feed (`/blog/feed.xml`) and BlogPosting data are added for you, and
+`npm test` fails if a post has no author, date, category or links. People in
+examples must be clearly imagined ("Let us call him…"), never a testimonial.
+
+`{% include "partials/app-cards.njk" %}` in a post shows both apps, with their
+icons and Google Play badges. The badge is Google's own: don't redraw it.
+
+An author's photo goes in `src/assets/img/authors/` (square, at least 160 px),
+with its path in `authors.js → photo`. The initials show until then.
+
+### Tools
+
+Each calculator is a page in `src/tools/` (`layouts/tool.njk`), a script in
+`assets/js/` named by `script:`, and an entry in `src/_data/tools.js`. The sums
+are in `assets/js/tool-math.js`. **Loans follow the app's own function**
+(`private.loan_schedule` in the coopcircle repo) and savings interest follows
+`private.savings_interest_rows`, to the kobo: change them
+together, with `tools/calculators.test.mjs`. What people type stays in their
+browser; keep it that way, as the pages say so.
 
 ### Guides
 
@@ -235,6 +292,8 @@ Graph and Twitter tags, and one JSON-LD block from
   breadcrumbs (`crumbs`, also drawn by `layouts/feature.njk`).
 - **Help articles:** TechArticle, `og:type` article and the date last changed.
   **Words we use:** DefinedTermSet.
+- **Blog posts:** BlogPosting with the author and dates. **Authors:** ProfilePage.
+  **Tools:** WebApplication.
 - FAQ blocks (`partials/faq.njk`) keep their FAQPage data. Google stopped
   showing FAQ rich results in May 2026, so don't add more for that.
 
@@ -253,7 +312,10 @@ limits; these keep them from being cut short).
 
 `src/assets/img/og/` has one 1200 × 630 image each for the home page and the
 rest (`default`), Product and "For …" pages (`product`), the Help Center
-(`help`) and Pricing (`pricing`). CoopStaff's and CoopMember's web apps have
+(`help`), Pricing (`pricing`), the Blog (`blog`, and one for each post that names
+a `shareImage`) and the tools (`tools`). `ONLY=blog-my-post npm run og-images`
+renders just the ones named; add a new one to `tools/og-image.html` and to the
+list in `tools/og-images.mjs`. CoopStaff's and CoopMember's web apps have
 their own, made from the same template. They come from `tools/og-image.html`,
 one variant per `?v=`. To change them, edit that file, then:
 

@@ -1,0 +1,101 @@
+---
+title: Savings interest calculator
+metaTitle: "Cooperative savings interest calculator"
+crumbTitle: "Savings interest calculator"
+description: "Enter a member’s balance, the rate and what they paid in or took out. See the interest by three methods, side by side."
+metaDescription: "Free savings interest calculator for cooperative societies in Nigeria. See a member’s interest by average, lowest and closing balance, with the days counted."
+script: savings-interest-calculator
+permalink: /tools/savings-interest-calculator/
+shareImage: tools
+shareImageAlt: "Free tools for cooperative societies, from CoopCircle."
+ctaTitle: "Add interest to every member’s savings on time."
+ctaText: "Set the rate and the method once, and CoopCircle does the rest. Free for up to 10 members."
+---
+<section class="section pt-5 tool-section">
+  <div class="container-xl">
+    <div class="tool-grid">
+      <form class="contact-form tool-form" id="interest-form" novalidate>
+        <h2 class="h4">The member’s savings</h2>
+        <div class="tool-pair mb-3">
+          <div>
+            <label class="form-label" for="opening">Balance at the start (₦)</label>
+            <input class="form-control" id="opening" inputmode="decimal" autocomplete="off" value="100,000" aria-describedby="opening-error">
+          </div>
+          <div>
+            <label class="form-label" for="rate">Interest rate a year (%)</label>
+            <input class="form-control" id="rate" inputmode="decimal" autocomplete="off" value="5" aria-describedby="rate-error">
+          </div>
+          <p class="tool-error" id="opening-error" hidden></p>
+          <p class="tool-error" id="rate-error" hidden></p>
+        </div>
+        <div class="tool-pair mb-3">
+          <div>
+            <label class="form-label" for="from">First day</label>
+            <input class="form-control" id="from" type="date" value="2026-11-01" aria-describedby="to-error">
+          </div>
+          <div>
+            <label class="form-label" for="to">Last day</label>
+            <input class="form-control" id="to" type="date" value="2026-11-30" aria-describedby="to-error">
+          </div>
+          <p class="tool-error" id="to-error" hidden></p>
+        </div>
+        <div class="mb-4">
+          <label class="form-label" for="method">Your society’s method</label>
+          <select class="form-select" id="method">
+            <option value="average">Average balance</option>
+            <option value="lowest">Lowest balance</option>
+            <option value="closing">Closing balance</option>
+          </select>
+        </div>
+        <h2 class="h5">Money in and out</h2>
+        <p class="form-note">Add each payment in or withdrawal between the two days.</p>
+        <div id="moves"></div>
+        <button class="btn btn-outline-dark btn-sm" id="add" type="button">{% icon "plus-lg" %} Add money in or out</button>
+        <p class="tool-error" id="moves-error" hidden></p>
+        <noscript><p class="tool-error mt-3">This calculator needs JavaScript. Please turn it on in your browser.</p></noscript>
+      </form>
+
+      <div class="tool-result">
+        <div class="tool-summary" aria-live="polite" aria-atomic="true">
+          <p class="tool-summary-label" id="chosen-label">Interest by average balance</p>
+          <p class="tool-summary-main" id="chosen">–</p>
+          <dl id="methods"></dl>
+        </div>
+        <div class="tool-actions">
+          <a class="btn btn-accent" id="share" href="https://wa.me/" target="_blank" rel="noopener">{% icon "whatsapp" %} Share on WhatsApp <span class="visually-hidden">(opens in a new tab)</span></a>
+          <button class="btn btn-outline-dark" id="print" type="button">{% icon "printer" %} Print</button>
+        </div>
+        <p class="form-note">An estimate. Any part below one kobo is left out. Your society’s own rules decide the interest that is paid. What you type stays on your phone, unless you share it.</p>
+      </div>
+    </div>
+
+    <div class="tool-plan">
+      <h2 class="h3">How the days were counted</h2>
+      <div class="tool-table-wrap" tabindex="0" role="region" aria-label="The balance on each day">
+        <table class="tool-table">
+          <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Days</th><th scope="col">Balance</th></tr></thead>
+          <tbody id="spans"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint tool-explain">
+  <div class="container-xl">
+    <div class="prose">
+      <h2>How savings interest is calculated</h2>
+      <p>Interest = balance × yearly rate ÷ 100 × number of days ÷ 365. The three methods differ only in the balance they use:</p>
+      <ul>
+        <li><strong>Average balance:</strong> the balance at the end of every day, added up and divided by the number of days.</li>
+        <li><strong>Lowest balance:</strong> the smallest balance at the end of any day.</li>
+        <li><strong>Closing balance:</strong> the balance at the end of the last day.</li>
+      </ul>
+      <p>Money counts from the day it is paid in, and stops counting on the day it is taken out. For a full example and the mistakes to avoid, read <a href="/blog/calculate-savings-interest/">how to calculate members’ savings interest correctly</a>.</p>
+      <h2>If interest is added every month</h2>
+      <p>Calculate one month at a time. Add the interest to the balance, then use the new balance to start the next month. That way, the interest earns interest too.</p>
+      <h2>For your society</h2>
+      <p>CoopCircle uses the same sums for each society’s <a href="/product/savings/">savings</a>, and adds the interest to every member’s account when the period ends. To share the year’s surplus instead, use our <a href="/tools/dividend-calculator/">dividend calculator</a>.</p>
+    </div>
+  </div>
+</section>

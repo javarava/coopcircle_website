@@ -1,0 +1,11 @@
+{#- CoopStaff and CoopMember with their icons and Google Play badges, for blog posts: {% raw %}{% include "partials/app-cards.njk" %}{% endraw %}. No blank or indented lines: Markdown would read them as text or code. -#}
+<div class="app-cards">
+{%- for app in [{ key: "staff", name: "CoopStaff", text: "For presidents, executives and staff." }, { key: "member", name: "CoopMember", text: "For members of the society." }] %}
+<div class="app-card">
+<span class="app-icon"><img src="/assets/img/apps/coop{{ app.key }}-icon.png" alt="{{ app.name }} app icon" width="96" height="96"></span>
+<p class="app-card-name">{{ app.name }}</p>
+<p>{{ app.text }}</p>
+<a class="play-badge" href="{{ site.stores[app.key].googlePlay }}"><img src="/assets/img/apps/google-play-badge.png" alt="Get {{ app.name }} on Google Play" width="646" height="250"></a>
+</div>
+{%- endfor %}
+</div>

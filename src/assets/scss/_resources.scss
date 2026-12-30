@@ -1,0 +1,477 @@
+// ── Blog, tools and resources ─────────────────────────────────────────────
+.post-grid {
+  display: grid;
+  gap: 1.25rem;
+  @include media-breakpoint-up(md) {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include media-breakpoint-up(xl) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// The whole card opens the page; the title is the link.
+.post-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  padding: 1.5rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  .mega-icon {
+    margin-bottom: 1rem;
+  }
+  .h4 {
+    line-height: 1.25;
+    a {
+      color: $ink;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: $radius-lg;
+      }
+    }
+  }
+  p {
+    color: $ink-2;
+    margin-bottom: 0;
+  }
+  &:hover {
+    border-color: rgba($brand, 0.35);
+    box-shadow: $shadow;
+    .h4 a {
+      color: $brand;
+    }
+  }
+  .post-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    color: $ink-3;
+    margin-bottom: 0.875rem;
+  }
+  .post-card-by {
+    margin-top: auto;
+    padding-top: 1rem;
+    font-size: 0.875rem;
+    color: $ink-3;
+  }
+}
+
+.section-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+  h2 {
+    margin: 0;
+  }
+}
+
+.author-photo {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background: $navy;
+  color: $white;
+  font-family: $font-display;
+  font-weight: 600;
+}
+
+.post-byline {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-top: 1.5rem;
+  p {
+    margin: 0;
+    line-height: 1.45;
+  }
+  span {
+    font-size: 0.9375rem;
+    color: $ink-3;
+  }
+  p > span,
+  .post-byline-name {
+    display: block;
+  }
+  .author-photo {
+    color: $white;
+    font-size: 1rem;
+  }
+  .post-byline-name {
+    font-weight: 600;
+    color: $ink;
+  }
+}
+
+.post-toc-small {
+  margin-top: 1.75rem;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius;
+  padding: 0.25rem 1rem;
+  summary {
+    font-weight: 600;
+    padding: 0.625rem 0;
+  }
+  ul {
+    padding-left: 1.125rem;
+  }
+  li a {
+    display: inline-block;
+    padding: 0.375rem 0;
+  }
+  @include media-breakpoint-up(lg) {
+    display: none;
+  }
+}
+
+.post-toc {
+  @include media-breakpoint-down(lg) {
+    display: none;
+  }
+}
+
+// The section being read (blog.js).
+.post-toc .help-side-card a[aria-current="location"] {
+  background: $blue-soft;
+  color: $brand;
+  font-weight: 600;
+}
+
+.post-toc-small a[aria-current="location"] {
+  color: $brand;
+  font-weight: 600;
+}
+
+.prose h3 {
+  font-size: 1.125rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.post-share {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid $line;
+  p {
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
+.author-box {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  padding: 1.5rem;
+  .author-photo {
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 1.5rem;
+  }
+  h2 {
+    margin-bottom: 0.125rem;
+    a {
+      color: $ink;
+    }
+  }
+  p {
+    color: $ink-2;
+    margin-bottom: 0;
+  }
+  .author-role {
+    color: $ink-3;
+    font-size: 0.9375rem;
+    margin-bottom: 0.625rem;
+  }
+  .author-box-label {
+    color: $ink-3;
+    font-size: 0.875rem;
+    margin-bottom: 0.25rem;
+  }
+  @include media-breakpoint-down(sm) {
+    flex-direction: column;
+  }
+}
+
+.author-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+  .author-photo {
+    width: 5rem;
+    height: 5rem;
+    font-size: 1.75rem;
+    background: rgba($white, 0.14);
+  }
+  .display-page {
+    margin-bottom: 0.25rem;
+  }
+  .author-role {
+    margin: 0;
+    color: rgba($white, 0.82);
+  }
+}
+
+// The apps with their icons and Google Play badges (partials/app-cards.njk).
+.app-cards {
+  display: grid;
+  gap: 1rem;
+  margin: 1.75rem 0;
+  @include media-breakpoint-up(sm) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.app-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius-lg;
+  padding: 1.75rem 1.25rem 1rem;
+  p {
+    margin: 0;
+    color: $ink-2;
+  }
+  .app-card-name {
+    margin-top: 1rem;
+    font-family: $font-display;
+    font-weight: 600;
+    font-size: 1.375rem;
+    color: $ink;
+  }
+}
+
+// A squircle (a superellipse), like the icons on a phone. The shadow is on the
+// wrapper: the mask would cut it off the image.
+.app-icon {
+  display: block;
+  line-height: 0;
+  filter: drop-shadow(0 6px 10px rgba($navy, 0.28));
+  img {
+    width: 6rem;
+    height: 6rem;
+    $squircle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100.0 50.0L99.9 68.8L99.7 74.8L99.3 79.1L98.8 82.6L98.1 85.4L97.2 87.9L96.2 90.0L94.9 91.9L93.5 93.5L91.9 94.9L90.0 96.2L87.9 97.2L85.4 98.1L82.6 98.8L79.1 99.3L74.8 99.7L68.8 99.9L50.0 100.0L31.2 99.9L25.2 99.7L20.9 99.3L17.4 98.8L14.6 98.1L12.1 97.2L10.0 96.2L8.1 94.9L6.5 93.5L5.1 91.9L3.8 90.0L2.8 87.9L1.9 85.4L1.2 82.6L0.7 79.1L0.3 74.8L0.1 68.8L0.0 50.0L0.1 31.2L0.3 25.2L0.7 20.9L1.2 17.4L1.9 14.6L2.8 12.1L3.8 10.0L5.1 8.1L6.5 6.5L8.1 5.1L10.0 3.8L12.1 2.8L14.6 1.9L17.4 1.2L20.9 0.7L25.2 0.3L31.2 0.1L50.0 0.0L68.8 0.1L74.8 0.3L79.1 0.7L82.6 1.2L85.4 1.9L87.9 2.8L90.0 3.8L91.9 5.1L93.5 6.5L94.9 8.1L96.2 10.0L97.2 12.1L98.1 14.6L98.8 17.4L99.3 20.9L99.7 25.2L99.9 31.2Z'/%3E%3C/svg%3E");
+    -webkit-mask: $squircle center / 100% 100% no-repeat;
+    mask: $squircle center / 100% 100% no-repeat;
+  }
+}
+
+// Google's badge has its own clear space around it.
+.play-badge {
+  display: block;
+  margin-top: 0.25rem;
+  img {
+    width: 13rem;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+// ── Calculators ───────────────────────────────────────────────────────────
+.tool-section {
+  padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+}
+
+.tool-grid {
+  display: grid;
+  gap: 1.5rem;
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  > * {
+    min-width: 0;
+  }
+}
+
+.tool-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 0.875rem;
+  align-items: end;
+  > * {
+    min-width: 0;
+  }
+  > .tool-error {
+    grid-column: 1 / -1;
+  }
+}
+
+.tool-error {
+  color: #a3122a;
+  font-size: 0.9375rem;
+  margin: 0.375rem 0 0;
+}
+
+.tool-line {
+  border-bottom: 1px solid $line;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.tool-summary {
+  background: $navy;
+  color: $white;
+  border-radius: $radius-xl;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+  dl {
+    margin: 0;
+  }
+  dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.125rem 1rem;
+    border-top: 1px solid rgba($white, 0.18);
+    padding: 0.75rem 0;
+    &[hidden] {
+      display: none;
+    }
+  }
+  dt {
+    font-weight: 400;
+    color: rgba($white, 0.82);
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// The society's own method, among the three.
+.tool-summary .is-chosen {
+  dt,
+  dd {
+    color: #8fd891;
+    font-weight: 600;
+  }
+}
+
+.tool-summary-label {
+  margin: 0;
+  color: rgba($white, 0.82);
+}
+
+.tool-summary-main {
+  font-family: $font-display;
+  font-weight: 700;
+  font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.tool-plan {
+  margin-top: 3rem;
+}
+
+.tool-table-wrap {
+  overflow-x: auto;
+  background: $white;
+  border: 1px solid $line;
+  border-radius: $radius;
+}
+
+.tool-table {
+  width: 100%;
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  th,
+  td {
+    padding: 0.625rem 0.875rem;
+    text-align: right;
+    white-space: nowrap;
+    border-top: 1px solid $line;
+  }
+  th {
+    font-weight: 600;
+  }
+  thead th {
+    border-top: 0;
+    color: $ink-3;
+  }
+  th:first-child,
+  td:first-child {
+    text-align: left;
+  }
+}
+
+.prose .tool-table-wrap {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.tool-explain .prose {
+  margin-top: 0;
+  max-width: 46rem;
+  h2:first-child {
+    margin-top: 0;
+  }
+  ul {
+    margin-top: 1.25rem;
+  }
+}
+
+// Printing a result: the figures and the plan, without the rest of the site.
+@media print {
+  .site-header,
+  .site-footer,
+  .cta-band,
+  .consent-banner,
+  .tool-actions,
+  .tool-explain,
+  .related,
+  .post-share,
+  .crumbs {
+    display: none !important;
+  }
+  .help-hero,
+  .tool-summary {
+    background: none;
+    color: #000;
+    padding: 0.5rem 0;
+    * {
+      color: #000 !important;
+    }
+  }
+  .tool-section {
+    padding: 0 !important;
+  }
+  .tool-table-wrap {
+    overflow: visible;
+  }
+}

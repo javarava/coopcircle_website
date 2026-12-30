@@ -1,0 +1,25 @@
+---
+layout: layouts/base.njk
+title: Blog
+metaTitle: "Blog: news and advice for cooperatives"
+description: "News from CoopCircle and practical advice for the people who run cooperative societies in Nigeria: records, savings, loans, dividends and members."
+bodyClass: page-help
+permalink: /blog/
+---
+<section class="help-hero help-hero-sm">
+  <div class="container-xl">
+    <p class="eyebrow">Blog</p>
+    <h1 class="display-page">News and advice for cooperative societies</h1>
+    <p class="lead">Practical help for presidents, secretaries, treasurers and committee members, and what’s new in CoopCircle.</p>
+  </div>
+</section>
+
+<section class="section pt-5">
+  <div class="container-xl">
+    {% set posts = collections.posts %}
+    {% set postHeading = "h2" %}
+    {% include "partials/post-list.njk" %}
+    <p class="fine-print">Prefer a feed reader? Follow the <a href="/blog/feed.xml">RSS feed</a>.</p>
+  </div>
+</section>
+{% include "partials/cta.njk" %}

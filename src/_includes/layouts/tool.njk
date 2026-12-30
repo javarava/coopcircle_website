@@ -1,0 +1,23 @@
+---
+layout: layouts/base.njk
+bodyClass: page-help
+---
+{#- A free tool at /tools/<file>/. The page's own content follows the heading;
+    `script` is its file in assets/js. README → Tools. -#}
+<section class="help-hero help-hero-sm tool-hero">
+  <div class="container-xl">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        {%- for c in crumbs %}
+        <li>{% if loop.last %}<span aria-current="page">{{ c.name }}</span>{% else %}<a href="{{ c.url }}">{{ c.name }}</a>{% endif %}</li>
+        {%- endfor %}
+      </ol>
+    </nav>
+    <h1 class="display-page">{{ title }}</h1>
+    <p class="lead">{{ description }}</p>
+  </div>
+</section>
+{{ content | safe }}
+{% include "partials/cta.njk" %}
+<script src="/assets/js/tool-math.js" defer></script>
+<script src="/assets/js/{{ script }}.js" defer></script>

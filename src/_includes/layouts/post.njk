@@ -1,0 +1,112 @@
+---
+layout: layouts/base.njk
+bodyClass: page-help
+---
+{#- A blog post at /blog/<file>/ (src/blog/posts/*.md). README → Blog. -#}
+{%- set writer = authors[author] %}
+{%- set cat = blogCategories | find("slug", category) %}
+{%- set body = content | headingIds %}
+{%- set sections = body | toc %}
+{%- set link = page.url | absolute(site.url) %}
+<div class="help-bar">
+  <div class="container-xl">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        {%- for c in crumbs %}
+        <li>{% if loop.last %}<span aria-current="page">{{ c.name }}</span>{% else %}<a href="{{ c.url }}">{{ c.name }}</a>{% endif %}</li>
+        {%- endfor %}
+      </ol>
+    </nav>
+  </div>
+</div>
+
+<div class="help-article-wrap">
+  <div class="container-xl help-article-grid">
+    <article class="help-article">
+      <header>
+        <p class="eyebrow">{{ cat.name }}</p>
+        <h1>{{ title }}</h1>
+        <p class="help-lead">{{ description }}</p>
+        <div class="post-byline">
+          {% include "partials/author-photo.njk" %}
+          <p>
+            <a class="post-byline-name" rel="author" href="/blog/authors/{{ author }}/">{{ writer.name }}</a>
+            <span>{{ writer.role }}</span>
+            <span><time datetime="{{ published | isoDate }}">{{ published | longDate }}</time>{% if updated %} · Updated <time datetime="{{ updated | isoDate }}">{{ updated | longDate }}</time>{% endif %} · {{ body | readingMinutes }} min read</span>
+          </p>
+        </div>
+      </header>
+      {%- if sections.length > 2 %}
+      <details class="post-toc-small">
+        <summary>In this post</summary>
+        <ul>{% for s in sections %}<li><a href="#{{ s.id }}">{{ s.text | safe }}</a></li>{% endfor %}</ul>
+      </details>
+      {%- endif %}
+
+      <div class="prose">
+        {{ body | safe }}
+      </div>
+
+      <div class="post-share">
+        <p id="share-label">Share this post</p>
+        <div role="group" aria-labelledby="share-label">
+          <a class="btn btn-accent btn-sm" href="https://wa.me/?text={{ (title + ' ' + link) | urlencode }}">{% icon "whatsapp" %} WhatsApp</a>
+          <a class="btn btn-outline-dark btn-sm" href="https://www.facebook.com/sharer/sharer.php?u={{ link | urlencode }}">{% icon "facebook" %} Facebook</a>
+          <a class="btn btn-outline-dark btn-sm" href="https://www.linkedin.com/sharing/share-offsite/?url={{ link | urlencode }}">{% icon "linkedin" %} LinkedIn</a>
+          <button class="btn btn-outline-dark btn-sm" type="button" data-copy-link="{{ link }}" hidden>{% icon "link-45deg" %} <span aria-live="polite">Copy link</span></button>
+        </div>
+      </div>
+
+      <section class="author-box" aria-labelledby="author-title">
+        {% include "partials/author-photo.njk" %}
+        <div>
+          <p class="author-box-label">About the author</p>
+          <h2 class="h5" id="author-title"><a href="/blog/authors/{{ author }}/">{{ writer.name }}</a></h2>
+          <p class="author-role">{{ writer.role }}</p>
+          <p>{{ writer.bio }}</p>
+          {%- for l in writer.links %}
+          <a class="link-arrow" href="{{ l.url }}" rel="me">{% icon l.icon %} {{ l.name }}</a>
+          {%- endfor %}
+        </div>
+      </section>
+    </article>
+
+    {%- if sections.length > 2 %}
+    <aside class="help-side post-toc" aria-labelledby="toc-title">
+      <div class="help-side-card">
+        <p class="help-side-title" id="toc-title">In this post</p>
+        <ul>{% for s in sections %}<li><a href="#{{ s.id }}">{{ s.text | safe }}</a></li>{% endfor %}</ul>
+      </div>
+    </aside>
+    {%- endif %}
+  </div>
+</div>
+
+{%- set more = collections.posts | morePosts(page.url, category) %}
+{%- if related or more.length %}
+<section class="section section-tint related">
+  <div class="container-xl">
+    {%- if related %}
+    <h2 class="h3 mb-4">Useful next</h2>
+    <div class="related-grid">
+      {%- for url in related %}
+        {%- for item in tools.concat(nav.product, nav.audiences, nav.societyTypes) %}{% if item.url == url %}
+        <a class="mega-item related-item" href="{{ item.url }}">
+          <span class="mega-icon">{% icon item.icon %}</span>
+          <span><span class="mega-title">{{ item.title }}</span><span class="mega-text">{{ item.text }}</span></span>
+        </a>
+        {%- endif %}{% endfor %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    {%- if more.length %}
+    <h2 class="h3 mb-4{% if related %} mt-5{% endif %}">More from the blog</h2>
+    {% set posts = more %}
+    {% set postHeading = "h3" %}
+    {% include "partials/post-list.njk" %}
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+{% include "partials/cta.njk" %}
+<script src="/assets/js/blog.js" defer></script>

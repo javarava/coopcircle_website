@@ -66,6 +66,10 @@ for (const file of pages) {
     else if (statSync(local).size >= 300 * 1024) err(`og:image ${image} is 300 KB or more (WhatsApp may drop it)`);
   }
 
+  const ids = [...html.matchAll(/<[a-z][^>]*?\sid="([^"]+)"/g)].map((m) => m[1]);
+  const twice = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+  if (twice.length) err(`ids used twice: ${twice.join(", ")}`);
+
   const h1s = (html.match(/<h1[\s>]/g) || []).length;
   if (h1s !== 1) err(`${h1s} <h1> elements (need 1)`);
 
@@ -74,6 +78,22 @@ for (const file of pages) {
       JSON.parse(m[1]);
     } catch (e) {
       err(`JSON-LD doesn’t parse: ${e.message}`);
+    }
+  }
+
+  // Blog posts and tools: what search engines need to know about them.
+  if (/^\/blog\/(?!authors\/)[^/]+\/$/.test(rel)) {
+    const post = (html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1];
+    const data = post && JSON.parse(post)["@graph"].find((x) => x["@type"] === "BlogPosting");
+    if (!data) err("no BlogPosting data");
+    else {
+      for (const key of ["headline", "datePublished", "dateModified", "image", "articleSection"]) if (!data[key]) err(`BlogPosting has no ${key}`);
+      if (!data.author?.name || !data.author?.url) err("BlogPosting has no author");
+      if (data.dateModified < data.datePublished) err("updated before it was published");
+    }
+    if (!meta(html, "article:published_time")) err("no article:published_time");
+    if (!/<a [^>]*href="\/(tools|product|for|help|guides|pricing)\//.test((html.match(/<div class="prose">[\s\S]*?<div class="post-share">/) || [""])[0])) {
+      err("the post links to no other part of the site");
     }
   }
 

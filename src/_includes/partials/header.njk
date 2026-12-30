@@ -1,5 +1,5 @@
-{#- The sticky header: logo, Product and Who it's for menus (mega menus from
-    992 px, a full-screen panel below), Pricing, Help Center, Sign in and
+{#- The sticky header: logo, Product, Who it's for and Resources menus (mega menus from
+    992 px, a full-screen panel below), Pricing, Sign in and
     Start free. -#}
 {%- macro menuItem(item) -%}
 <a class="mega-item" href="{{ item.url }}">
@@ -72,7 +72,24 @@
               </div>
             </li>
             <li class="nav-item"><a class="nav-link" href="/pricing/">Pricing</a></li>
-            <li class="nav-item"><a class="nav-link" href="/help/">Help Center</a></li>
+            <li class="nav-item dropdown mega">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                Resources
+              </button>
+              <div class="dropdown-menu mega-menu">
+                <div class="mega-pair">
+                  <div class="mega-list">
+                    <p class="mega-heading">Learn and get help</p>
+                    {%- for item in nav.resources %}{{ menuItem(item) }}{% endfor %}
+                  </div>
+                  <div class="mega-list">
+                    <p class="mega-heading">Free calculators</p>
+                    {%- for item in tools %}{{ menuItem(item) }}{% endfor %}
+                    <a class="link-arrow ms-3 mt-2" href="/resources/">All resources {% icon "arrow-right" %}</a>
+                  </div>
+                </div>
+              </div>
+            </li>
           </ul>
 
           <div class="nav-actions">

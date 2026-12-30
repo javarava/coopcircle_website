@@ -1,0 +1,2 @@
+{#- The author's photo, or their initials until there is one: set `writer`. -#}
+{% if writer.photo %}<img class="author-photo" src="{{ writer.photo }}" alt="" width="72" height="72">{% else %}<span class="author-photo" aria-hidden="true">{{ writer.initials }}</span>{% endif %}

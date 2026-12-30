@@ -64,6 +64,43 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("popular", (articles) => (articles || []).filter((a) => a.data.popular));
   eleventyConfig.addFilter("find", (list, key, value) => (list || []).find((x) => x[key] === value));
 
+  // ── Blog ────────────────────────────────────────────────────────────────
+  // Posts, newest first, by their own `published` date (not the last commit).
+  eleventyConfig.addCollection("posts", (api) =>
+    api
+      .getFilteredByGlob("src/blog/posts/*.md")
+      .sort((a, b) => b.data.published - a.data.published || a.data.title.localeCompare(b.data.title)),
+  );
+  eleventyConfig.addFilter("byAuthor", (posts, key) => (posts || []).filter((p) => p.data.author === key));
+  eleventyConfig.addFilter("firstFew", (list, n) => (list || []).slice(0, n));
+  // Up to three other posts, the same category first.
+  eleventyConfig.addFilter("morePosts", (posts, url, category) => {
+    const others = (posts || []).filter((p) => p.url !== url);
+    const same = others.filter((p) => p.data.category === category);
+    return [...same, ...others.filter((p) => p.data.category !== category)].slice(0, 3);
+  });
+  eleventyConfig.addFilter("isoDate", (d) => d.toISOString().slice(0, 10));
+  eleventyConfig.addFilter("longDate", (d) =>
+    d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+  );
+  eleventyConfig.addFilter("readingMinutes", (html) =>
+    Math.max(1, Math.round(html.replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 200)),
+  );
+  // Ids on a post's headings, and the list of its sections from them.
+  const slugify = eleventyConfig.getFilter("slugify");
+  eleventyConfig.addFilter("headingIds", (html) => {
+    const used = new Map();
+    return html.replace(/<h([23])>([\s\S]*?)<\/h\1>/g, (m, level, inner) => {
+      const base = slugify(inner.replace(/<[^>]+>/g, "").replace(/[’']/g, "")) || "section";
+      const n = (used.get(base) || 0) + 1;
+      used.set(base, n);
+      return `<h${level} id="${n > 1 ? `${base}-${n}` : base}">${inner}</h${level}>`;
+    });
+  });
+  eleventyConfig.addFilter("toc", (html) =>
+    [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, "") })),
+  );
+
   // Every deploy gets new URLs for its CSS and JS (?v=<commit>), so browsers
   // and Cloudflare's cache never pair a new page with an old stylesheet.
   const ASSET_VERSION = (process.env.CF_PAGES_COMMIT_SHA || Date.now().toString(36)).slice(0, 10);
@@ -98,7 +135,7 @@ export default function (eleventyConfig) {
       let out = attrs.replace(/\baria-label="([^"]*)"/i, (_, label) => `aria-label="${label} ${NEW_TAB_NOTE}"`);
       const labelled = out !== attrs;
       out += ' target="_blank" rel="noopener"';
-      const note = labelled ? "" : ` <span class="visually-hidden">${NEW_TAB_NOTE}</span>`;
+      const note = labelled ? "" : `<span class="visually-hidden"> ${NEW_TAB_NOTE}</span>`;
       return `<a${out}>${inner}${note}</a>`;
     });
   });

@@ -33,7 +33,7 @@ treasurer can see it.
 2. **Enter the figures.** The president or the financial secretary starts a
    dividend and enters the kobo figure for each savings type, contribution or
    share capital that gets one. You can add the ministry’s reference and letter.
-3. **Check each member.** CoopCircle works out every amount. You can change a
+3. **Check each member.** CoopCircle calculates every amount. You can change a
    member’s amount or leave them out, with a reason.
 4. **Send it to the president.** The president approves it with their PIN, or
    sends it back with a note.
@@ -43,7 +43,7 @@ treasurer can see it.
 
 Each member is told when their dividend is approved, and again when they are
 paid. In CoopMember they see how their
-dividend was worked out. The list shows who hasn’t been paid, and CoopCircle
+dividend was calculated. The list shows who hasn’t been paid, and CoopCircle
 reminds you until everyone is.
 
 If you record a payment by mistake, open the member in the dividend and cancel

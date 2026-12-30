@@ -1,0 +1,24 @@
+---
+permalink: /blog/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>{{ site.name }} Blog</title>
+    <link>{{ "/blog/" | absolute(site.url) }}</link>
+    <atom:link href="{{ '/blog/feed.xml' | absolute(site.url) }}" rel="self" type="application/rss+xml"/>
+    <description>News and practical advice for cooperative societies in Nigeria.</description>
+    <language>en-ng</language>
+    {%- for p in collections.posts %}
+    <item>
+      <title>{{ p.data.title }}</title>
+      <link>{{ p.url | absolute(site.url) }}</link>
+      <guid>{{ p.url | absolute(site.url) }}</guid>
+      <pubDate>{{ p.data.published.toUTCString() }}</pubDate>
+      <dc:creator>{{ authors[p.data.author].name }}</dc:creator>
+      <description>{{ p.data.description }}</description>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

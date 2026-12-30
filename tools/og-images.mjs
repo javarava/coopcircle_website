@@ -18,7 +18,11 @@ const chrome =
   process.env.CHROME ||
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const appsRepo = process.argv[2] ? resolve(process.argv[2]) : null;
-const site = ["default", "product", "help", "guides", "pricing"];
+// ONLY=blog,tools renders just those, and leaves the others as they are.
+const only = process.env.ONLY?.split(",");
+const site = ["default", "product", "help", "guides", "pricing", "blog", "blog-take-your-society-digital", "blog-apps-on-google-play", "blog-mistakes-recording-contributions", "blog-calculate-savings-interest", "tools"].filter(
+  (v) => !only || only.includes(v),
+);
 const apps = ["staff", "member"];
 
 await copyFile("tools/og-image.html", join(root, "og-image.html"));

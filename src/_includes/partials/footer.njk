@@ -61,8 +61,9 @@
             <li><a href="{{ site.company.phone.url }}">Call {{ site.company.phone.text }}</a></li>
             <li><a href="{{ site.company.whatsapp.url }}">WhatsApp {{ site.company.whatsapp.text }}</a></li>
           </ul>
-          <p class="footer-heading mt-4">Help</p>
+          <p class="footer-heading mt-4">Resources</p>
           <ul>
+            {%- for item in nav.resources %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}
             {%- for item in nav.help %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}
           </ul>
         </div>

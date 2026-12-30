@@ -10,7 +10,7 @@
     "unshallow": "if [ \"$(git rev-parse --is-shallow-repository 2>/dev/null)\" = true ]; then git fetch --unshallow --quiet || true; fi",
     "preview": "eleventy && pagefind --site _site --output-subdir pagefind --serve",
     "clean": "rm -rf _site",
-    "test": "node tools/contact.test.mjs && node tools/words.test.mjs && node tools/seo.test.mjs",
+    "test": "node tools/contact.test.mjs && node tools/words.test.mjs && node tools/calculators.test.mjs && node tools/seo.test.mjs",
     "og-images": "node tools/og-images.mjs"
   },
   "engines": {

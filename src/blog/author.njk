@@ -1,0 +1,44 @@
+---
+layout: layouts/base.njk
+bodyClass: page-help
+pagination:
+  data: authors
+  size: 1
+  alias: authorKey
+  addAllPagesToCollections: true
+permalink: "/blog/authors/{{ authorKey }}/"
+eleventyComputed:
+  title: "{{ authors[authorKey].name }}"
+  metaTitle: "{{ authors[authorKey].name }}, {{ authors[authorKey].jobTitle }}"
+  description: "Posts by {{ authors[authorKey].name }}, {{ authors[authorKey].role }}: news and practical advice for people who run cooperative societies in Nigeria."
+---
+{%- set writer = authors[authorKey] %}
+<section class="help-hero help-hero-sm">
+  <div class="container-xl">
+    <nav aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a href="/blog/">Blog</a></li>
+        <li><span aria-current="page">{{ writer.name }}</span></li>
+      </ol>
+    </nav>
+    <div class="author-hero">
+      {% include "partials/author-photo.njk" %}
+      <div>
+        <h1 class="display-page">{{ writer.name }}</h1>
+        <p class="author-role">{{ writer.role }}</p>
+      </div>
+    </div>
+    <p class="lead">{{ writer.bio }}</p>
+    {%- for l in writer.links %}
+    <a class="btn btn-outline-light btn-sm mt-3" href="{{ l.url }}" rel="me">{% icon l.icon %} {{ l.name }}</a>
+    {%- endfor %}
+  </div>
+</section>
+<section class="section pt-5">
+  <div class="container-xl">
+    <h2 class="h3 mb-4">Posts by {{ writer.name }}</h2>
+    {% set posts = collections.posts | byAuthor(authorKey) %}
+    {% set postHeading = "h3" %}
+    {% include "partials/post-list.njk" %}
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+layout: layouts/base.njk
+title: Resources for cooperative societies
+metaTitle: "Resources for cooperative societies"
+description: "Free calculators, advice, news and step-by-step help for the people who run cooperative societies in Nigeria, and for their members."
+bodyClass: page-help
+permalink: /resources/
+---
+<section class="help-hero help-hero-sm">
+  <div class="container-xl">
+    <p class="eyebrow">Resources</p>
+    <h1 class="display-page">Help to run your cooperative society well</h1>
+    <p class="lead">Free tools, practical advice and step-by-step help, for leaders, staff and members.</p>
+  </div>
+</section>
+<section class="section pt-5">
+  <div class="container-xl">
+    <div class="section-row-head">
+      <h2 class="h3">Free tools</h2>
+      <a class="link-arrow" href="/tools/">All tools {% icon "arrow-right" %}</a>
+    </div>
+    {% set toolHeading = "h3" %}
+    {% include "partials/tool-list.njk" %}
+  </div>
+</section>
+<section class="section section-tint">
+  <div class="container-xl">
+    <div class="section-row-head">
+      <h2 class="h3">From the blog</h2>
+      <a class="link-arrow" href="/blog/">All posts {% icon "arrow-right" %}</a>
+    </div>
+    {% set posts = collections.posts | firstFew(3) %}
+    {% set postHeading = "h3" %}
+    {% include "partials/post-list.njk" %}
+  </div>
+</section>
+<section class="section">
+  <div class="container-xl">
+    <div class="section-row-head">
+      <h2 class="h3">Help with the apps</h2>
+      <a class="link-arrow" href="/help/">Help Center {% icon "arrow-right" %}</a>
+    </div>
+    <div class="help-doors">
+      <a class="help-door" href="/help/staff/">
+        <img src="/assets/img/brand/coopstaff-mark.svg" alt="" width="48" height="58">
+        <span><strong>Help for staff</strong><span>Step-by-step help with CoopStaff.</span></span>
+        {% icon "arrow-right" %}
+      </a>
+      <a class="help-door" href="/help/members/">
+        <img src="/assets/img/brand/coopmember-mark.svg" alt="" width="48" height="58">
+        <span><strong>Help for members</strong><span>Step-by-step help with CoopMember.</span></span>
+        {% icon "arrow-right" %}
+      </a>
+    </div>
+  </div>
+</section>
+{% include "partials/cta.njk" %}

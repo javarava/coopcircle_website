@@ -15,6 +15,7 @@ const BANNED = [
   [/\bsettle[ds]?\b|\bsettlement\b/i, "paid into, paid, cleared"],
   [/\breconcil\w*/i, "check"],
   [/\bseamless\w*|\bstreamlin\w*|\bleverag\w*|\brobust\b/i, "say what happens"],
+  [/\bwork(?:s|ed|ing)? (?:(?:it|them|itself) )?out\b/i, "calculate, calculated"],
   [/\bonboarding\b/i, "setting up"],
   [/\breach out\b/i, "contact us"],
   [/\bledgers?\b/i, "record books"],

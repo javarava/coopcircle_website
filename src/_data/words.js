@@ -7,7 +7,7 @@ export default [
   { word: "Cash at hand", text: "Cash a staff member has collected from members but not handed in to the society yet." },
   { word: "Change history", text: "A list of every change in the society: who did it, and when." },
   { word: "Contribution fund", text: "Money members pay in for one purpose, such as welfare or a building. Each fund has its own balance." },
-  { word: "Dividend", text: "Part of the society’s profit, shared out to members. It is worked out from what each member holds at the end of the year and the figure the ministry gives." },
+  { word: "Dividend", text: "Part of the society’s profit, shared out to members. It is calculated from what each member holds at the end of the year and the figure the ministry gives." },
   { word: "Dues", text: "Money every member pays regularly, such as monthly dues." },
   { word: "Guarantor", text: "A member who promises to repay a loan if the borrower doesn’t. Part of a guarantor’s savings may be locked until the loan is repaid." },
   { word: "Instalment", text: "One of the regular payments that repay a loan." },

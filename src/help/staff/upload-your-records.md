@@ -84,5 +84,5 @@ write it under **Old number**. CoopCircle gives them a new one.
 
 Yearly balances are a record only. They never change what a member has today.
 You see them on the member’s record and in **Reports → Balances by year**.
-Members see their own in CoopMember. CoopCircle also uses them to work out
+Members see their own in CoopMember. CoopCircle also uses them to calculate
 dividends for those years.

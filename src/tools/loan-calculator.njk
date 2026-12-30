@@ -1,0 +1,129 @@
+---
+title: Cooperative loan calculator
+metaTitle: "Cooperative loan repayment calculator"
+crumbTitle: "Loan calculator"
+description: "Enter the loan, the interest and the period. See each repayment, the total interest and the full repayment plan."
+metaDescription: "Free loan calculator for cooperative societies in Nigeria. See each repayment, the total interest and the full plan: flat, reducing balance or upfront."
+script: loan-calculator
+permalink: /tools/loan-calculator/
+shareImage: tools
+shareImageAlt: "Free tools for cooperative societies, from CoopCircle."
+ctaTitle: "Let CoopCircle do this for every loan."
+ctaText: "Repayment plans, guarantors and approvals in one place. Free for up to 10 members."
+---
+<section class="section pt-5 tool-section">
+  <div class="container-xl">
+    <div class="tool-grid">
+      <form class="contact-form tool-form" id="loan-form" novalidate>
+        <h2 class="h4">The loan</h2>
+        <div class="mb-3">
+          <label class="form-label" for="amount">Loan amount (₦)</label>
+          <input class="form-control" id="amount" name="amount" inputmode="decimal" autocomplete="off" value="100,000" aria-describedby="amount-error">
+          <p class="tool-error" id="amount-error" hidden></p>
+        </div>
+        <div class="tool-pair mb-3">
+          <div>
+            <label class="form-label" for="rate">Interest rate (%)</label>
+            <input class="form-control" id="rate" name="rate" inputmode="decimal" autocomplete="off" value="1" aria-describedby="rate-error">
+          </div>
+          <div>
+            <label class="form-label" for="per">Charged</label>
+            <select class="form-select" id="per" name="per">
+              <option value="month">Per month</option>
+              <option value="year">Per year</option>
+            </select>
+          </div>
+          <p class="tool-error" id="rate-error" hidden></p>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="method">Type of interest</label>
+          <select class="form-select" id="method" name="method" aria-describedby="method-note">
+            <option value="flat">Flat</option>
+            <option value="reducing_balance">Reducing balance</option>
+            <option value="upfront">Upfront</option>
+          </select>
+          <p class="form-note mt-2 mb-0" id="method-note">Interest on the whole amount for the whole loan period.</p>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="frequency">Repaid</label>
+          <select class="form-select" id="frequency" name="frequency">
+            <option value="monthly">Every month</option>
+            <option value="biweekly">Every 2 weeks</option>
+            <option value="weekly">Every week</option>
+            <option value="quarterly">Every 3 months</option>
+            <option value="one_off">All at once, at the end</option>
+          </select>
+        </div>
+        <div class="tool-pair">
+          <div>
+            <label class="form-label" for="period" id="period-label">Number of months</label>
+            <input class="form-control" id="period" name="period" inputmode="numeric" autocomplete="off" value="12" aria-describedby="period-error">
+          </div>
+          <div>
+            <label class="form-label" for="start">Date given</label>
+            <input class="form-control" id="start" name="start" type="date">
+          </div>
+          <p class="tool-error" id="period-error" hidden></p>
+        </div>
+        <noscript><p class="tool-error mt-3">This calculator needs JavaScript. Please turn it on in your browser.</p></noscript>
+      </form>
+
+      <div class="tool-result" id="result">
+        <div class="tool-summary" aria-live="polite" aria-atomic="true">
+          <p class="tool-summary-label" id="each-label">Each repayment</p>
+          <p class="tool-summary-main" id="each">–</p>
+          <dl>
+            <div id="received-row" hidden><dt>Member receives</dt><dd id="received">–</dd></div>
+            <div><dt>Total interest</dt><dd id="interest">–</dd></div>
+            <div><dt>Total to repay</dt><dd id="repay">–</dd></div>
+            <div><dt>Last repayment</dt><dd id="last">–</dd></div>
+          </dl>
+        </div>
+        <div class="tool-actions">
+          <a class="btn btn-accent" id="share" href="https://wa.me/" target="_blank" rel="noopener">{% icon "whatsapp" %} Share on WhatsApp <span class="visually-hidden">(opens in a new tab)</span></a>
+          <button class="btn btn-outline-dark" id="print" type="button">{% icon "printer" %} Print</button>
+        </div>
+        <p class="form-note">An estimate, without fees. Your society’s own terms decide what you pay. What you type stays on your phone, unless you share it.</p>
+      </div>
+    </div>
+
+    <div class="tool-plan">
+      <h2 class="h3">Repayment plan</h2>
+      <div class="tool-table-wrap" tabindex="0" role="region" aria-label="Repayment plan">
+        <table class="tool-table">
+          <thead><tr><th scope="col">No.</th><th scope="col">Due</th><th scope="col">Loan repaid</th><th scope="col">Interest</th><th scope="col">Repayment</th><th scope="col">Still owed</th></tr></thead>
+          <tbody id="plan"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint tool-explain">
+  <div class="container-xl">
+    <div class="prose">
+      <h2>Flat, reducing balance or upfront?</h2>
+      <p>Two loans can have the same rate and cost very different amounts. Here is a loan of ₦100,000 at 12% a year, repaid every month for 12 months:</p>
+      <div class="tool-table-wrap" tabindex="0" role="region" aria-label="The three types of interest compared">
+        <table class="tool-table">
+          <thead><tr><th scope="col">Type of interest</th><th scope="col">Member receives</th><th scope="col">Each month</th><th scope="col">Total interest</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Flat</th><td>₦100,000.00</td><td>₦9,333.33</td><td>₦12,000.00</td></tr>
+            <tr><th scope="row">Reducing balance</th><td>₦100,000.00</td><td>₦8,884.88</td><td>₦6,618.53</td></tr>
+            <tr><th scope="row">Upfront</th><td>₦88,000.00</td><td>₦8,333.33</td><td>₦12,000.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Flat:</strong> interest is on the whole amount for the whole loan period, even as the member repays. It is the easiest to explain.</li>
+        <li><strong>Reducing balance:</strong> interest is only on what is still owed, so it gets smaller with each repayment.</li>
+        <li><strong>Upfront:</strong> the interest is taken from the loan before the member receives it. The repayments then cover only the amount borrowed.</li>
+      </ul>
+      <h2>How to calculate a flat interest loan by hand</h2>
+      <p>Multiply the loan by the yearly rate, then by the number of years. For ₦100,000 at 12% for one year, that is ₦100,000 × 12 ÷ 100 = ₦12,000. Add it to the loan, then divide by the number of repayments: ₦112,000 ÷ 12 = ₦9,333.33 a month.</p>
+      <p>If your society charges by the month, multiply the monthly rate by 12 to get the yearly rate. So 1% a month is 12% a year.</p>
+      <h2>For your society</h2>
+      <p>CoopCircle uses the same sums for each society’s <a href="/product/loans/">loans</a>, with your own rules, fees and guarantors. Members see what a loan will cost before they apply. You may also like our <a href="/tools/dividend-calculator/">dividend calculator</a>, or our post on <a href="/blog/take-your-cooperative-society-digital/">taking your society digital</a>.</p>
+    </div>
+  </div>
+</section>

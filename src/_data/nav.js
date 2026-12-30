@@ -29,8 +29,14 @@ export default {
     { title: "Pricing", url: "/pricing/" },
     { title: "Contact us", url: "/contact/" },
   ],
+  // The Resources menu and footer column. Add Guides once the first one is
+  // approved (README → Guides). The tools themselves are in tools.js.
+  resources: [
+    { title: "Blog", text: "News and practical advice for your society.", icon: "newspaper", url: "/blog/" },
+    { title: "Free tools", text: "Calculators for loans, savings and dividends.", icon: "calculator", url: "/tools/" },
+    { title: "Help Center", text: "Step-by-step help with CoopStaff and CoopMember.", icon: "life-preserver", url: "/help/" },
+  ],
   help: [
-    { title: "Help Center", url: "/help/" },
     { title: "Help for staff", url: "/help/staff/" },
     { title: "Help for members", url: "/help/members/" },
   ],

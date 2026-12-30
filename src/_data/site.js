@@ -49,7 +49,7 @@ export default {
     // "Request pricing": the form. ?plan=growth chooses the plan on it.
     pricingUrl: "/request-pricing/",
     privacyEmail: "privacy@coopcirclehq.com",
-    legalUpdated: "29 December 2026",
+    legalUpdated: "30 December 2026",
   },
 
   // Cloudflare Turnstile (spam protection on the contact form): the public

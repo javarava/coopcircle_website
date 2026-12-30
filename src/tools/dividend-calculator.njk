@@ -1,0 +1,52 @@
+---
+title: Cooperative dividend calculator
+metaTitle: "Cooperative dividend calculator"
+crumbTitle: "Dividend calculator"
+description: "Enter a member’s balances and the kobo figure for each. See the dividend at once."
+metaDescription: "Free dividend calculator for cooperative societies in Nigeria. Enter a member’s year-end balances and the kobo for every ₦1 to see the dividend at once."
+script: dividend-calculator
+permalink: /tools/dividend-calculator/
+shareImage: tools
+shareImageAlt: "Free tools for cooperative societies, from CoopCircle."
+ctaTitle: "Calculate every member’s dividend at once."
+ctaText: "Enter the figure once. CoopCircle calculates each member’s share, for the president to approve. Free for up to 10 members."
+---
+<section class="section pt-5 tool-section">
+  <div class="container-xl">
+    <div class="tool-grid">
+      <form class="contact-form tool-form" id="dividend-form" novalidate>
+        <h2 class="h4">The member’s balances</h2>
+        <p class="form-note">Use the balances at the end of your financial year.</p>
+        <div id="lines"></div>
+        <button class="btn btn-outline-dark btn-sm" id="add" type="button">{% icon "plus-lg" %} Add another balance</button>
+        <noscript><p class="tool-error mt-3">This calculator needs JavaScript. Please turn it on in your browser.</p></noscript>
+      </form>
+      <div class="tool-result">
+        <div class="tool-summary" aria-live="polite" aria-atomic="true">
+          <p class="tool-summary-label">The member’s dividend</p>
+          <p class="tool-summary-main" id="total">–</p>
+          <dl id="parts"></dl>
+        </div>
+        <div class="tool-actions">
+          <a class="btn btn-accent" id="share" href="https://wa.me/" target="_blank" rel="noopener">{% icon "whatsapp" %} Share on WhatsApp <span class="visually-hidden">(opens in a new tab)</span></a>
+          <button class="btn btn-outline-dark" id="print" type="button">{% icon "printer" %} Print</button>
+        </div>
+        <p class="form-note">An estimate. Your society decides the dividend that is paid. What you type stays on your phone, unless you share it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint tool-explain">
+  <div class="container-xl">
+    <div class="prose">
+      <h2>How the dividend is calculated</h2>
+      <p>The dividend is given as a number of kobo for every ₦1 a member has. Multiply the balance by the kobo, then divide by 100 to get naira.</p>
+      <p>For example, a member has ₦250,000 at the end of the year, and the figure is 10 kobo. The dividend is ₦250,000 × 10 ÷ 100 = <strong>₦25,000</strong>.</p>
+      <h2>When savings and shares have different figures</h2>
+      <p>Some societies use one figure for savings and another for shares or contributions. Add a line for each. They are calculated separately, then added up.</p>
+      <h2>For your society</h2>
+      <p>In CoopCircle, you enter the figures once and every member’s <a href="/product/shares/">dividend</a> is calculated from their year-end balances. The president approves it, and members can see the figures behind theirs. For interest on savings, use our <a href="/tools/savings-interest-calculator/">savings interest calculator</a>. To plan a loan, use our <a href="/tools/loan-calculator/">loan calculator</a>.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,10 @@
+{#- The free tools as cards: set `toolHeading` first. -#}
+<div class="post-grid">
+  {%- for t in tools %}
+  <article class="post-card">
+    <span class="mega-icon">{% icon t.icon %}</span>
+    <{{ toolHeading }} class="h4"><a href="{{ t.url }}">{{ t.title }}</a></{{ toolHeading }}>
+    <p>{{ t.text }}</p>
+  </article>
+  {%- endfor %}
+</div>
